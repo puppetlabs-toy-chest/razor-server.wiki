@@ -15,13 +15,13 @@ The syntax for rule expressions is defined in `lib/razor/matcher.rb`. Expression
 
 The expression language currently supports the following operators:
 
-Operator                       |Returns                                          |Aliases
--------------------------------|-------------------------------------------------|-------
-`["=", arg1, arg2]`            |true if `arg1` and `arg2` are equal              |`"eq"`
-`["=", arg1, arg2]`            |true if `arg1` and `arg2` are not equal          |`"neq"`
-`["and", arg1, ..., argn]`     |true if all arguments are true                   |
-`["or", arg1, ..., argn]`      |true if any of the arguments are true            |
-`["fact", arg1]`               |the fact `arg1` up for the current node, or `nil`|
-`["in", arg1, arg2, ..., argn]`|true if `arg1` equals one of `arg2` .. `argn`    |
+Operator                       |Returns                                       |Aliases
+-------------------------------|----------------------------------------------|-------
+`["=", arg1, arg2]`            |true if `arg1` and `arg2` are equal           |`"eq"`
+`["=", arg1, arg2]`            |true if `arg1` and `arg2` are not equal       |`"neq"`
+`["and", arg1, ..., argn]`     |true if all arguments are true                |
+`["or", arg1, ..., argn]`      |true if any argument is true                  |
+`["fact", arg1]`               |the fact `arg1` for the current node, or `nil`|
+`["in", arg1, arg2, ..., argn]`|true if `arg1` equals one of `arg2` .. `argn` |
 
 Clearly, many more operators can and should be added (e.g., '>' etc.)
