@@ -21,7 +21,9 @@ Operator                       |Returns                                       |A
 `["=", arg1, arg2]`            |true if `arg1` and `arg2` are not equal       |`"neq"`
 `["and", arg1, ..., argn]`     |true if all arguments are true                |
 `["or", arg1, ..., argn]`      |true if any argument is true                  |
-`["fact", arg1]`               |the fact `arg1` for the current node, or `nil`|
+`["fact", arg1 (, arg2)]`      |the fact named `arg1` for the current node    |
 `["in", arg1, arg2, ..., argn]`|true if `arg1` equals one of `arg2` .. `argn` |
+
+**Note** that the `fact` operator takes an optional second argument. If `arg2` is passed to `fact`, it is returned if the fact `arg1` is not found. If the fact `arg1` is not found and no second argument is given, an `ArgumentException` is raised.
 
 Clearly, many more operators can and should be added (e.g., '>' etc.)
