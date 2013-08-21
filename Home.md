@@ -7,4 +7,6 @@
   * [[Installers]]
   * [[Brokers]]
   * [[Policies]]
+  * [[Nodes]]
+
 
