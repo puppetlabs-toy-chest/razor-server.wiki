@@ -32,5 +32,26 @@ You also need to set up a microkernel. You can download a [prebuilt microkernel]
 
 ## PXE setup
 
+You will have to have your machines all set to PXE boot; Razor expects that machines boot into iPXE - once that is set up, there is no need to modify this setup.
 
-* Get the 
+Put the following files into your TFTP server's directory (usually `/var/lib/tftpboot` or `/tftpboot`)
+* the iPXE [undionly.kpxe firmware](http://boot.ipxe.org/undionly.kpxe) There are lots of options on how to get your machines to boot iPXE. The [ipxe](http://ipxe.org/) website has more information on that.
+* save the Razor ipxe bootstrap script as `bootstrap.ipxe`. Your server will generate this when you go to `http://razor:8080/api/microkernel/bootstrap`. Do not use `localhost` as the hostname in this URL, as the hostname gets embedded in the bootstrap script, and must be the hostname that your machines will use to reach the server when they boot.
+
+Set your DHCP server to boot machines into `undionly.kpxe` if they are not using iPXE, and to boot `bootstrap.ipxe` if they are (you can distinguish them, e.g. using the fact that iPXE sets DHCP option 175).
+
+### Using dnsmasq as your PXE and TFTP server
+If you are using [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html),
+the following configuration settings should suffice
+
+    # This works for dnsmasq 2.45
+    # iPXE sets option 175, mark it for network IPXEBOOT
+    dhcp-match=IPXEBOOT,175
+    dhcp-boot=net:IPXEBOOT,bootstrap.ipxe
+    dhcp-boot=undionly.kpxe
+    # TFTP setup
+    enable-tftp
+    tftp-root=/var/lib/tftpboot
+
+You then need to copy `undionly.kpxe` and `bootstrap.ipxe` to
+`/var/lib/tftpboot`
