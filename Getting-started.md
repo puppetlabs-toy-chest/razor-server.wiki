@@ -1,3 +1,8 @@
+* [Creating basic objects](#basic-creation)
+* [Investigating what's on your server](#investigating)
+
+***
+
 This page explains the most important commands for getting started. We assume that you have a Razor server up and running (if not, go to [[Installation]])
 
 **Note:** The command line client is still part of the Razor server repo, though that will soon change. To use the client, you need to have a Ruby interpreter (which does not have to be jRuby)
@@ -8,6 +13,7 @@ To set up the client, run the following commands (assuming your Razor server is 
     cd razor-client
     alias razor="$PWD/bin/razor -u http://razor:8080/api"
 
+<a id="basic-creation"/>
 ## Creating basic objects
 
 To use Razor, you will need to create a few basic objects on the server. Most importantly, you'll want to load at least one image into the server and declare a broker:
@@ -42,7 +48,5 @@ and create it on the server:
 
 With that, the first 20 nodes with no more than two processors that boot will get the some-os-for-small policy applied to them.
 
-
-
-
-
+<a id="investigating"/>
+## Investigating what's on your server
