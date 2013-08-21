@@ -41,6 +41,7 @@ Put the following files into your TFTP server's directory (usually `/var/lib/tft
 Set your DHCP server to boot machines into `undionly.kpxe` if they are not using iPXE, and to boot `bootstrap.ipxe` if they are (you can distinguish them, e.g. using the fact that iPXE sets DHCP option 175).
 
 ### Using dnsmasq as your PXE and TFTP server
+
 If you are using [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html),
 the following configuration settings should suffice
 
@@ -55,3 +56,7 @@ the following configuration settings should suffice
 
 You then need to copy `undionly.kpxe` and `bootstrap.ipxe` to
 `/var/lib/tftpboot`
+
+### Using libvert machines
+
+To simply try out Razor, virtual macines are perfect. If you are using [libvirt](http://libvirt.org/), have a look at [[Running machines in libvirt]]
