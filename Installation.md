@@ -1,4 +1,4 @@
-## Table of contents
+
 * [Prerequisites](#prereqs)
 * [Server setup](#server)
 * [PXE setup](#pxe)
