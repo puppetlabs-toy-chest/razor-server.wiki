@@ -8,7 +8,7 @@ After completing the above steps, head on over to [[Getting started]] to learn h
 <a id="prereqs"/>
 ## Prerequisites
 
-* install [jRuby](http://jruby.org/) - we recommend [rbenv](https://github.com/sstephenson/rbenv) to manage different Rubies on your machine; it also has a very simple plugin to install different Ruby versions.
+* install [jRuby 1.7.4](http://jruby.org/) - we recommend [rbenv](https://github.com/sstephenson/rbenv) to manage different Rubies on your machine; it also has a very simple plugin to install different Ruby versions.
 * install and set up a [PostgreSQL](http://www.postgresql.org/) server
   * create a `razor` user in PostgreSQL
   * create a `razor_dev` and a `razor_test` database in PostgreSQL
