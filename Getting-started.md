@@ -1,5 +1,6 @@
 * [Creating basic objects](#basic-creation)
-* [Investigating what's on your server](#investigating)
+* [Investigating nodes](#nodes)
+* [Browsing other objects](#browsing)
 
 ***
 
@@ -48,7 +49,7 @@ and create it on the server:
 
 With that, the first 20 nodes with no more than two processors that boot will get the some-os-for-small policy applied to them.
 
-<a id="investigating"/>
+<a id="nodes"/>
 ## Investigating what's on your server
 
 Running `razor nodes` will produce a list of all the nodes that the Razor server knows about, and looks something like this:
@@ -101,3 +102,10 @@ and `razor nodes 5254000d97f0 log` displays the log of that node:
           Image: "fedora-19"
       Timestamp: 1377105319
        Severity: "info"
+
+<a id="browsing"/>
+## Browsing other objects
+
+For any of the collections that Razor supports, you can use `razor COLLECTION` to get a list of that collection, and `razor COLLECTION NAME` to get the details of an object in that collection. Running `razor -h` will list all the collections the server knows about.
+
+As an example, `razor tags` lists all tags, and `razor tags test` shows the details of the tag with name `test`.
