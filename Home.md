@@ -1,13 +1,18 @@
-**Big fat warning: the information on this page is subject to change. While we don't anticipate radically changing the underlying concepts, the details of syntax etc. still might change**
+This code is still in development mode; that means that we might make
+backwards incompatible changes, especially to the database schema which
+would force you to rebuild all the machines that Razor is managing. Razor
+will become stable RSN.
 
 ***
 
-**Get in touch:** 
+#### Getting in touch
 
 * on IRC: `#puppet-razor` on [freenode](http://freenode.net/)
 * mailing list: [puppet-razor](http://groups.google.com/group/puppet-razor)
 
 ***
+
+#### Pages
 
 * [[Installation]]: how to get a Razor environment up and running
 * [[Getting Started]]: using the CLI to do useful things
