@@ -77,6 +77,7 @@ The name of the node is simply the MAC address of its interface (or those MAC ad
     ...
 
 and `razor nodes 5254000d97f0 log` displays the log of that node:
+
           Event: "boot"
       Installer: "microkernel"
        Template: "boot"
