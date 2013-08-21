@@ -2,7 +2,7 @@
 
 ***
 
-**Help!** 
+**Get in touch:** 
 
 * on IRC: `#puppet-razor` on [freenode](http://freenode.net/)
 * mailing list: [puppet-razor](http://groups.google.com/group/puppet-razor)
