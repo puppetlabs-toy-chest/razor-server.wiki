@@ -1,3 +1,9 @@
+## Table of contents
+* [Prerequisites](#prereqs)
+* [Server setup](#server)
+* [PXE setup](#pxe)
+
+<a id="prereqs"/>
 ## Prerequisites
 
 * install [jRuby](http://jruby.org/) - we recommend [rbenv](https://github.com/sstephenson/rbenv) to manage different Rubies on your machine; it also has a very simple plugin to install different Ruby versions.
@@ -8,6 +14,7 @@
 * install [bundler](http://bundler.io/): run `gem install bundler`
 * install [git](http://git-scm.com/) (we are going to run the server from source)
 
+<a id="server"/>
 ## Server setup
 
 Run the following commands
@@ -30,6 +37,7 @@ You should now be able to go to `http://localhost:8080/api` and get the API entr
 
 You also need to set up a microkernel. You can download a [prebuilt microkernel](http://links.puppetlabs.com/razor-microkernel-001.tar) that has been built using the code in the [razor-el-mk](https://github.com/puppetlabs/razor-el-mk) and is based on [Fedora 18](http://get.fedoraproject.org/)
 
+<a id="pxe"/>
 ## PXE setup
 
 You will have to have your machines all set to PXE boot; Razor expects that machines boot into iPXE - once that is set up, there is no need to modify this setup.
