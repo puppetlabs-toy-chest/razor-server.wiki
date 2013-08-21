@@ -1,7 +1,8 @@
-
 * [Prerequisites](#prereqs)
 * [Server setup](#server)
 * [PXE setup](#pxe)
+
+After completing the above steps, head on over to [[Getting started]] to learn how to use the Razor command line.
 
 <a id="prereqs"/>
 ## Prerequisites
