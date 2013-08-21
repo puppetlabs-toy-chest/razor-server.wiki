@@ -50,3 +50,53 @@ With that, the first 20 nodes with no more than two processors that boot will ge
 
 <a id="investigating"/>
 ## Investigating what's on your server
+
+Running `razor nodes` will produce a list of all the nodes that the Razor server knows about, and looks something like this:
+
+        Id: "http://razor:8080/api/collections/nodes/5254000d97f0"
+      Name: "5254000d97f0"
+      Type: "/razor/v1/collections/nodes/member"
+    
+    ... more nodes ...
+
+The name of the node is simply the MAC address of its interface (or those MAC addresses glommed together if the node has more than one interface). It can be used to get more information about the node via `razor nodes 5254000d97f0`
+
+                 Id: "http://razor:8080/api/collections/nodes/5254000d97f0"
+               Name: "5254000d97f0"
+               Type: "/razor/v1/collections/nodes/member"
+              Hw_id: "5254000d97f0"
+           Dhcp_mac: "01-52-54-00-0d-97-f0"
+             Policy: ...
+                Log: ...
+              Facts:
+                                           Id: "root"
+                                 Architecture: "x86_64"
+                                       Kernel: "Linux"
+                                       Domain: "localhost"
+                                   Macaddress: "52:54:00:0d:97:f0"
+    ...
+
+and `razor nodes 5254000d97f0 log` displays the log of that node:
+          Event: "boot"
+      Installer: "microkernel"
+       Template: "boot"
+          Image: "microkernel"
+      Timestamp: 1377104696
+       Severity: "info"
+
+          Event: "bind"
+         Policy: "fedora-for-any"
+      Timestamp: 1377105312
+       Severity: "info"
+
+         Action: "reboot"
+         Policy: "fedora-for-any"
+      Timestamp: 1377105312
+       Severity: "info"
+
+          Event: "boot"
+      Installer: "redhat"
+       Template: "boot_install"
+          Image: "fedora-19"
+      Timestamp: 1377105319
+       Severity: "info"
