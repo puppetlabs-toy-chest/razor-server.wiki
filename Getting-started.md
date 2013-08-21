@@ -8,7 +8,7 @@ To set up the client, run the following commands (assuming your Razor server is 
     cd razor-client
     alias razor="$PWD/bin/razor -u http://razor:8080/api"
 
-** Creating basic objects
+## Creating basic objects
 
 To use Razor, you will need to create a few basic objects on the server. Most importantly, you'll want to load at least one image into the server and declare a broker:
 
