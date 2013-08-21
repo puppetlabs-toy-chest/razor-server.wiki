@@ -7,6 +7,10 @@ To start developing Razor code, first follow the instructions in [[Installation]
 * Run tests with `rake spec:all` or `rspec spec`
 * Run individual tests with `rspec spec/some_spec.rb`
 
+As of now, coverage generation through SimpleCov is automatically enabled for
+all spec test runs.  This doesn't substantially change the runtime of the
+tests.
+
 You should set `JRUBY_OPTS='--debug'` in your environment to avoid the warning
 about reduced coverage accuracy -- or simply ignore the warning, which does
 not change the accuracy of the tests themselves.
