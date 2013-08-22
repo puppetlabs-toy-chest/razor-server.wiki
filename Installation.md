@@ -69,4 +69,4 @@ You then need to copy `undionly.kpxe` and `bootstrap.ipxe` to
 
 ### Using libvert machines
 
-To simply try out Razor, virtual macines are perfect. If you are using [libvirt](http://libvirt.org/), have a look at [[Running machines in libvirt]]
+To simply try out Razor, virtual machines are perfect. If you are using [libvirt](http://libvirt.org/), have a look at [[Running machines in libvirt]]
