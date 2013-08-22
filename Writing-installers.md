@@ -33,4 +33,4 @@ Templates can use the following helpers to generate URL's that point back to the
 
 Each boot (except for the default boot) must culminate in something akin to `curl <%= stage_done_url %>` before the node reboots. Omitting this will cause the node to reboot into the same boot template over and over again.
 
-The way you use all these helpers is to cause your script to perform an HTTP get against the generated URL; this might mean that you pass an argument like `ks=<%= file_url("kickstart")%>` when booting a kernel, or that you put `curl <%= log_url("Thinks work great") %>` in a shell script.
+The way you use all these helpers is to cause your script to perform an HTTP GET against the generated URL; this might mean that you pass an argument like `ks=<%= file_url("kickstart")%>` when booting a kernel, or that you put `curl <%= log_url("Thinks work great") %>` in a shell script.
