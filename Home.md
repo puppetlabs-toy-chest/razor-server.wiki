@@ -15,7 +15,8 @@ will become stable RSN.
 #### Pages
 
 * [[Installation]]: how to get a Razor environment up and running
-* [[Getting Started]]: using the CLI to do useful things
+* [[Getting started]]: using the CLI to do useful things
+* [[Writing installers]]: control how bits wind up on disk
 * [[Developer setup]]: for when you feel like hacking
 * Reference
   * [[Tags]]
