@@ -12,7 +12,7 @@ After completing the above steps, head on over to [[Getting started]] to learn h
 * install and set up a [PostgreSQL](http://www.postgresql.org/) server
   * create a `razor` user in PostgreSQL
   * create a `razor_dev` and a `razor_test` database in PostgreSQL
-  * verify that the user under which you are going to run the Razor server can connect to the razor_dev database by running `psql -l -U razor razor_dev` - if that prints a list of databases including `razor_dev` you are done. Otherwise, you'll most likely need to wrangle with Postgres' `pg_hba`.
+  * verify that the user under which you are going to run the Razor server can connect to the razor_dev database by running `psql -h 127.0.0.1 -l -U razor razor_dev` - if that prints a list of databases including `razor_dev` you are done. Otherwise, you'll most likely need to wrangle with Postgres' `pg_hba`.
 * install [bundler](http://bundler.io/): run `gem install bundler`
 * install [git](http://git-scm.com/) (we are going to run the server from source)
 
