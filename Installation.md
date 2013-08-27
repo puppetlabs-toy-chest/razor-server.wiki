@@ -1,6 +1,7 @@
 * [Prerequisites](#prereqs)
 * [Server setup](#server)
 * [PXE setup](#pxe)
+* [Troubleshooting database connection problems](#db-trouble)
 
 After completing the above steps, head on over to [[Getting started]] to learn how to use the Razor command line.
 ***
@@ -21,15 +22,18 @@ After completing the above steps, head on over to [[Getting started]] to learn h
 
 Run the following commands
 
+    ```bash
     git clone https://github.com/puppetlabs/razor-server.git
     cd razor-server
     bundle install
     cp config.yaml.sample config.yaml
-    # At the very least, change development/database_url and image_store_root
+    # At the very least, change development.database_url and image_store_root
     vi config.yaml
+    # If the command below complains, read 'Troubleshooting DB connection problems' below
     rake db:migrate
     torquebox deploy
     torquebox run --bind-address 0.0.0.0
+    ```
 
 The two important configuration settings in `config.yaml` are
 * the `database_url` in the `development` section; set that to something like `'jdbc:postgresql:razor_dev?user=razor&password=secret'`
@@ -67,6 +71,21 @@ the following configuration settings should suffice
 You then need to copy `undionly.kpxe` and `bootstrap.ipxe` to
 `/var/lib/tftpboot`
 
-### Using libvert machines
+### Using libvirt machines
 
 To simply try out Razor, virtual machines are perfect. If you are using [libvirt](http://libvirt.org/), have a look at [[Running machines in libvirt]]
+
+<a id="db-trouble"/>
+## Troubleshooting database connection problems
+
+The one thing about PostgreSQL that can be infuriating is getting a connection to the database to work. Here are some helpful hints on how to troubleshoot database connection problems. They all assume that the database is running on `localhost`, that the database user is `razor`, and that the database is called `razor_dev` - everything else is an advanced setup.
+
+1. Check that the JDBC URL in your `config.yaml` is enclosed in single quotes
+
+1. Check that your `pg_hba.conf` (usually in `/var/lib/pgsql/data/pg_hba.conf`) allows connections via TCP for the user `razor` to the `razor_dev` database. You need a line that starts with `host` and ends with `md5` somewhere in there. For example, the following will work: ```host    all             all             127.0.0.1/32            md5```
+
+1. Check that `psql` can connect to the database by running ```psql -h 127.0.0.1 -l -U razor razor_dev```; this will print a list of all the databases on your PostgreSQL server
+
+1. Check that sequel is happy with your JDBC URL: ```sequel 'jdbc:postgresql:razor_dev?user=razor&password=secret' -c 'puts DB.get{now{}}'``` will print the current time and date
+
+1. Check that the above is the JDBC URL for `development.database_url` in your `config.yaml` file
