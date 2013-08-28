@@ -84,11 +84,13 @@ The command line client lives in a [separate repo](https://github.com/puppetlabs
 ```shell
 git clone https://github.com/puppetlabs/razor-client
 cd razor-client
+bundle install
 alias razor="$PWD/bin/razor -u http://razor:8080/api"
 ```
 
-Make sure that the hostname in the URL above is correct and points to where your Razor server is running. With that, you should be able to run `razor nodes` and get a list of all the nodes your server knows about.
+Make sure that the hostname in the URL above is correct and points to where your Razor server is running. You can run the client on any machine, not just the server. You should be able to run `razor nodes` and get a list of all the nodes your server knows about.
 
+The client can be run under MRI Ruby; any 1.9.3 compatible Ruby should do. Since `jruby` is quite slow to start up, MRI actually is much more comfortable for the client.
 <a id="db-trouble"/>
 ## Troubleshooting database connection problems
 
