@@ -1,6 +1,7 @@
 * [Prerequisites](#prereqs)
 * [Server setup](#server)
 * [PXE setup](#pxe)
+* [Client setup](#client)
 * [Troubleshooting database connection problems](#db-trouble)
 
 After completing the above steps, head on over to [[Getting started]] to learn how to use the Razor command line.
@@ -74,6 +75,19 @@ You then need to copy `undionly.kpxe` and `bootstrap.ipxe` to
 ### Using libvirt machines
 
 To simply try out Razor, virtual machines are perfect. If you are using [libvirt](http://libvirt.org/), have a look at [[Running machines in libvirt]]
+
+<a id="client"/>
+## Client setup
+
+The command line client lives in a [separate repo](https://github.com/puppetlabs/razor-client). We will check it out from there:
+
+```shell
+git clone https://github.com/puppetlabs/razor-client
+cd razor-client
+alias razor="$PWD/bin/razor -u http://razor:8080/api"
+```
+
+Make sure that the hostname in the URL above is correct and points to where your Razor server is running. With that, you should be able to run `razor nodes` and get a list of all the nodes your server knows about.
 
 <a id="db-trouble"/>
 ## Troubleshooting database connection problems
