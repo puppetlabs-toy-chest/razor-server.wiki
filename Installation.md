@@ -72,6 +72,24 @@ the following configuration settings should suffice
 You then need to copy `undionly.kpxe` and `bootstrap.ipxe` to
 `/var/lib/tftpboot`
 
+### Using isc-dhcp as your DHCP server
+
+If you are using isc-dhcp server as your DHCP server the following configuration settings can be used to redirect servers to your tftp server to either get iPXE boot running or directly start the razor bootstrap if they are already running iPXE:
+
+    # This works for ISC DHCP Server 4.1-ESV-R4 (ubuntu 12.04 LTS default)
+    subnet 192.168.1.0 netmask 255.255.255.0 {
+      range 192.168.1.200 192.168.1.250;
+      option subnet-mask 255.255.255.0;
+      if exists user-class and option user-class = "iPXE" {
+        filename "bootstrap.ipxe";
+      } else {
+        filename "undionly.kpxe";
+      }
+      next-server 192.168.1.100;
+    }
+
+Obviously next-server and subnet IPs have to be adapted to your environment.
+
 ### Using libvirt machines
 
 To simply try out Razor, virtual machines are perfect. If you are using [libvirt](http://libvirt.org/), have a look at [[Running machines in libvirt]]
