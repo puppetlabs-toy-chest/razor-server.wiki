@@ -42,7 +42,7 @@ The two important configuration settings in `config.yaml` are
 
 You should now be able to go to `http://localhost:8080/api` and get the API entrypoint which will give you a JSON document that talks about `collections` and `commands`.
 
-You also need to set up a microkernel. You can download a [prebuilt microkernel](http://links.puppetlabs.com/razor-microkernel-001.tar) that has been built using the code in the [razor-el-mk](https://github.com/puppetlabs/razor-el-mk) and is based on [Fedora 18](http://get.fedoraproject.org/)
+You also need to set up a microkernel. You can download a [prebuilt microkernel](http://links.puppetlabs.com/razor-microkernel-001.tar) that has been built using the code in the [razor-el-mk](https://github.com/puppetlabs/razor-el-mk) and is based on [Fedora 18](http://get.fedoraproject.org/). The microkernel needs to be manually put into your image_store_root directory at this point and cannot be added using the api. If you downloaded the prebuilt microkernel above, simply extract it into your image_store_root directory. It will create a subdirectory called microkernel with its contents.
 
 <a id="pxe"/>
 ## PXE setup
