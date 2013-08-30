@@ -9,7 +9,7 @@ This page explains the most important commands for getting started. We assume th
 To set up the client, run the following commands (assuming your Razor server is running on the host called `razor`):
 
     ```shell
-    git clone https://github.com/puppetlabs/razor-client razor-client
+    git clone https://github.com/puppetlabs/razor-client
     cd razor-client
     bundle install
     alias razor="$PWD/bin/razor -u http://razor:8080/api"
