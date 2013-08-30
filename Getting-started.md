@@ -6,7 +6,7 @@
 
 This page explains the most important commands for getting started. We assume that you have a Razor server up and running (if not, go to [[Installation]])
 
-To set up the client, run the following commands (assuming your Razor server is running on the host called `razor`):
+To set up the client, you need a 1.9.3 Ruby (MRI is fine for this) and then run the following commands:
 
     ```shell
     git clone https://github.com/puppetlabs/razor-client
@@ -14,6 +14,7 @@ To set up the client, run the following commands (assuming your Razor server is 
     bundle install
     alias razor="$PWD/bin/razor -u http://razor:8080/api"
     ```
+The last command assumes that your Razor server is running on the host `razor`.
 
 <a id="basic-creation"/>
 ## Creating basic objects
