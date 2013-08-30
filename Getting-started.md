@@ -47,7 +47,7 @@ With that set up, we can create a policy. Policies tie all the other bits and pi
 
 and create it on the server:
 
-    razor create-tag --json policy.json
+    razor create-policy --json policy.json
 
 With that, the first 20 nodes with no more than two processors that boot will get the some-os-for-small policy applied to them.
 
