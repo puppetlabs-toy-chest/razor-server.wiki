@@ -11,8 +11,8 @@ The most difficult place to do node identification is from the generic `bootstra
 
 Currently, Razor gets the following pieces of information from iPXE to guide its decision about when a node is a certain known node, and when it is a completely new node; this data is collectively called the hardware information (hw_info) of the node. This information is updated every time a node boots.
 
-* MAC addresses of all the NIC's; actually the MAC addresses of the first `nic_max` network interfaces, a parameter you can pass in when you [generate the `bootstrap.ipxe`](Installation#wiki-pxe) from 
-* The asset tag, [serial](http://ipxe.org/cfg/serial), and [uuid](http://ipxe.org/cfg/uuid) as reported from SMBIOS
+* MAC addresses of all the NIC's; actually the MAC addresses of the first `nic_max` network interfaces, a parameter you can pass in when you [generate the `bootstrap.ipxe`](Installation#wiki-pxe)
+* The asset tag, [serial](http://ipxe.org/cfg/serial), and [uuid](http://ipxe.org/cfg/uuid) as reported by the SMBIOS
 
 When `bootstrap.ipxe` contacts the server, it sends the above pieces of hardware information, and the server goes looking for a known node whose hardware information contains at least one of these values. If there is no such node, Razor assumes it's seeing a new node; if there is more than one, Razor will complain and not continue booting that node.
 
@@ -30,3 +30,7 @@ Things get complicated if you move hardware components between nodes that Razor 
 * if you move a component from a known node to a new node `new`, Razor will get very confused: when the new node boots, it will identify it as the known node; when the known node boots after that, it will appear as a completely new node.
 
 To support the above two scenarios, we need a command to tell Razor that a piece of hardware is being moved; comment on [this issue](https://github.com/puppetlabs/razor-server/issues/37) if this affects you.
+
+## Microkernel checkins
+
+For now, we assume that the Razor is in control of booting the Microkernel. As such, the Microkernel command line receives a checkin URL that contains the node's internal identifier. This scheme will break down if you ever need to boot Microkernels from media, e.g. a CD. Please contact us if that affects you.
