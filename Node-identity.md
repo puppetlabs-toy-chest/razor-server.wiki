@@ -33,4 +33,4 @@ To support the above two scenarios, we need a command to tell Razor that a piece
 
 ## Microkernel checkins
 
-For now, we assume that the Razor is in control of booting the Microkernel. As such, the Microkernel command line receives a checkin URL that contains the node's internal identifier. This scheme will break down if you ever need to boot Microkernels from media, e.g. a CD. Please contact us if that affects you.
+For now, we assume that the Razor server is in control of booting the Microkernel. As such, the Microkernel command line receives a checkin URL that contains the node's internal identifier. This scheme will break down if you ever need to boot Microkernels from media, e.g. a CD. Please contact us if that affects you.
