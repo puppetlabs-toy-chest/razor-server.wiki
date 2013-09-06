@@ -51,7 +51,7 @@ You will have to have your machines all set to PXE boot; Razor expects that mach
 
 Put the following files into your TFTP server's directory (usually `/var/lib/tftpboot` or `/tftpboot`)
 * the iPXE [undionly.kpxe firmware](http://boot.ipxe.org/undionly.kpxe) There are lots of options on how to get your machines to boot iPXE. The [ipxe](http://ipxe.org/) website has more information on that.
-* save the Razor ipxe bootstrap script as `bootstrap.ipxe`. Your server will generate this when you go to `http://razor:8080/api/microkernel/bootstrap`. Do not use `localhost` as the hostname in this URL, as the hostname gets embedded in the bootstrap script, and must be the hostname that your machines will use to reach the server when they boot.
+* save the Razor ipxe bootstrap script as `bootstrap.ipxe`. Your server will generate this when you go to `http://razor:8080/api/microkernel/bootstrap?nic_max=N`. Do not use `localhost` as the hostname in this URL, as the hostname gets embedded in the bootstrap script, and must be the hostname that your machines will use to reach the server when they boot. The `nic_max` parameter indicates the maximum number of NICs for which `bootstrap.ipxe` will report MAC's [back to the server][Node identity]. It is optional and defaults to 4. This is also the maximum number of NICs on which `bootstrap.ipxe` will attempt to perform DHCP.
 
 Set your DHCP server to boot machines into `undionly.kpxe` if they are not using iPXE, and to boot `bootstrap.ipxe` if they are (you can distinguish them, e.g. using the fact that iPXE sets DHCP option 175).
 
