@@ -18,7 +18,7 @@ will become stable RSN.
 * [[Getting started]]: using the CLI to do useful things
 * [[Writing installers]]: control how bits wind up on disk
 * [[Developer setup]]: for when you feel like hacking
-* [[Node identity]]: how Razor knows what a node is
+* [[Node identity]]: how Razor tells nodes apart
 * Reference
   * [[Tags]]
   * [[Images]]
