@@ -17,6 +17,7 @@ After completing the above steps, head on over to [[Getting started]] to learn h
   * verify that the user under which you are going to run the Razor server can connect to the razor_dev database by running `psql -h 127.0.0.1 -l -U razor razor_dev` - if that prints a list of databases including `razor_dev` you are done. Otherwise, you'll most likely need to wrangle with Postgres' `pg_hba`.
 * install [bundler](http://bundler.io/): run `gem install bundler`
 * install [git](http://git-scm.com/) (we are going to run the server from source)
+* install [bsdtar](http://www.libarchive.org/) and make sure it is somewhere on the Razor server's `PATH`. It is used to unpack ISO images that are imported with `create-image`.
 
 <a id="server"/>
 ## Server setup
