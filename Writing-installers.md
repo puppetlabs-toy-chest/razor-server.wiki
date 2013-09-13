@@ -1,5 +1,7 @@
 Installers are structurally very simple: they consist of a (YAML) metadata file, and any number of templates.
 
+Installers can either be stored in the file system or in the database. To get started, and especially while you are developing an installer, you should only use installers stored in the file system. The configuration setting `installer_path` determines where in the file system Razor looks for installers and can be a colon-separated list of paths. Relative paths in that list are taken to be relative to the toplevel Razor directory. For example, setting `installer_path` to `/usr/local/razor/installers:/home/me/installers:installers` will make Razor search these three directories in that order for installers.
+
 ## Installer metadata
 
 The following metadata entries can be in an installer's YAML file, which must be called `NAME.yaml` where `NAME` is the installer name.
