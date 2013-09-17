@@ -21,10 +21,8 @@ will become stable RSN.
 * [[Node identity]]: how Razor tells nodes apart
 * Reference
   * [[Tags]]
-  * [[Images]]
+  * [[Repos]]
   * [[Installers]]
   * [[Brokers]]
   * [[Policies]]
   * [[Nodes]]
-
-

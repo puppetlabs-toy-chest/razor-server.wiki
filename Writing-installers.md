@@ -27,7 +27,7 @@ Templates are ERB templates and are searched in all the directories given in the
 Templates can use the following helpers to generate URL's that point back to the server; all of them respond to a `GET` request, even the ones that make changes on the server:
 
 * `file_url(TEMPLATE)`: the URL that will retrieve `TEMPLATE.erb` (after evaluation) from the current node's installer
-* `image_url(PATH)`: the URL to the file at `PATH` in the current image
+* `repo_url(PATH)`: the URL to the file at `PATH` in the current repo
 * `log_url(MESSAGE, SEVERITY)`: the URL that will log `MESSAGE` in the current node's log
 * `node_url`: the URL for the current node
 * `store_url(VARS)`: the URL that will store the values in the hash `VARS` in the node. Currently only changing the node's IP address is supported. Use `store_url("ip" => "192.168.0.1")` for that.

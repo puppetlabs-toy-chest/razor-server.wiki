@@ -29,7 +29,7 @@ Run the following commands
     cd razor-server
     bundle install
     cp config.yaml.sample config.yaml
-    # At the very least, change development.database_url and image_store_root
+    # At the very least, change development.database_url and repo_store_root
     vi config.yaml
     # If the command below complains, read 'Troubleshooting DB connection problems' below
     rake db:migrate
@@ -39,11 +39,11 @@ Run the following commands
 
 The two important configuration settings in `config.yaml` are
 * the `database_url` in the `development` section; set that to something like `'jdbc:postgresql:razor_dev?user=razor&password=secret'`
-* the `image_store_root`. This should point to a directory where the Razor server can store OS images, and should therefore have a good amount of available space
+* the `repo_store_root`. This should point to a directory where the Razor server can store OS repos, and should therefore have a good amount of available space
 
 You should now be able to go to `http://localhost:8080/api` and get the API entrypoint which will give you a JSON document that talks about `collections` and `commands`.
 
-You also need to set up a microkernel. You can download a [prebuilt microkernel](http://links.puppetlabs.com/razor-microkernel-001.tar) that has been built using the code in the [razor-el-mk](https://github.com/puppetlabs/razor-el-mk) and is based on [Fedora 18](http://get.fedoraproject.org/). The microkernel needs to be manually put into your image_store_root directory at this point and cannot be added using the api. If you downloaded the prebuilt microkernel above, simply extract it into your image_store_root directory. It will create a subdirectory called microkernel with its contents.
+You also need to set up a microkernel. You can download a [prebuilt microkernel](http://links.puppetlabs.com/razor-microkernel-001.tar) that has been built using the code in the [razor-el-mk](https://github.com/puppetlabs/razor-el-mk) and is based on [Fedora 18](http://get.fedoraproject.org/). The microkernel needs to be manually put into your repo_store_root directory at this point and cannot be added using the api. If you downloaded the prebuilt microkernel above, simply extract it into your repo_store_root directory. It will create a subdirectory called microkernel with its contents.
 
 <a id="pxe"/>
 ## PXE setup

@@ -23,6 +23,5 @@ Templates can use the following helper functions:
 * `file_url(template)`: the URL to the (interpolated) template; e.g., a kickstart script might download a post_install script with `curl <%= file_url("post_install") %> > /tmp/post_insall.sh`
 * `log_url(message, severity)`: generate a URL that, when a GET is issued against it, logs `message` with `severity` against the current node
 * `store_url(vars)`: a URL that will store vars with the node on the server; currently only `ip` is supported as a variable
-* `image_url(path)`: a URL to `path` within the image currently being installed, e.g. `<%= image_url("/isolinux/vmlinux") %>`
+* `repo_url(path)`: a URL to `path` within the repo currently being installed, e.g. `<%= repo_url("/isolinux/vmlinux") %>`
 * `config[key]`: the configuration value for `key`
-
