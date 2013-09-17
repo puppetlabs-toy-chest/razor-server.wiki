@@ -1,6 +1,9 @@
-**Big fat warning: the information on this page is subject to change. While we don't anticipate radically changing the underlying concepts, the details of syntax etc. still might change**
+**Big fat warning: the information on this page is subject to change. While
+  we don't anticipate radically changing the underlying concepts, the
+  details of syntax etc. still might change**
 
-A tag consists of a unique `name` and a `rule`. The tag matches a node if evaluating it against the tag's facts results in `true`.
+A tag consists of a unique `name` and a `rule`. The tag matches a node if
+evaluating it against the tag's facts results in `true`.
 
 As an example, here is a tag rule:
 
@@ -11,7 +14,11 @@ which could also be written as
 
     ["in", ["fact", "macaddress"], "de:ea:db:ee:f0:00", "de:ea:db:ee:f0:01"]
 
-The syntax for rule expressions is defined in `lib/razor/matcher.rb`. Expressions are of the form `[op arg1 arg2 .. argn]` where `op` is one of the operators below, and `arg1` through `argn` are the arguments for the operator. If they are expressions themselves, they will be evaluated before `op` is evaluated.
+The syntax for rule expressions is defined in
+`lib/razor/matcher.rb`. Expressions are of the form
+`[op arg1 arg2 .. argn]` where `op` is one of the operators below, and
+`arg1` through `argn` are the arguments for the operator. If they are
+expressions themselves, they will be evaluated before `op` is evaluated.
 
 The expression language currently supports the following operators:
 
@@ -29,6 +36,9 @@ Operator                       |Returns                                         
 `[">=", arg1, arg2]`           |true if `arg1` is greater than or equal to `arg2`|`"gte"`
 `["<=", arg1, arg2]`           |true if `arg1` is less than or equal to `arg2`   |`"lte"`
 
-**Note** that the `fact` operator takes an optional second argument. If `arg2` is passed to `fact`, it is returned if the fact `arg1` is not found. If the fact `arg1` is not found and no second argument is given, a `RuleEvaluationError` is raised.
+**Note** that the `fact` operator takes an optional second argument. If
+  `arg2` is passed to `fact`, it is returned if the fact `arg1` is not
+  found. If the fact `arg1` is not found and no second argument is given, a
+  `RuleEvaluationError` is raised.
 
 Clearly, many more operators can and should be added.

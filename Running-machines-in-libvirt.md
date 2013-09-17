@@ -1,4 +1,6 @@
-Virtual machines are a great way to try out Razor. If you are using [libvirt](http://libvirt.org/), you can use the following network definition
+Virtual machines are a great way to try out Razor. If you are using
+[libvirt](http://libvirt.org/), you can use the following network
+definition
 
     <network>
       <name>razor</name>
@@ -15,6 +17,10 @@ Virtual machines are a great way to try out Razor. If you are using [libvirt](ht
       </ip>
     </network>
 
-Add a line `192.168.100.1 razor` to `/etc/hosts` while you are at it and start the network with `virsh net-start razor` (in reality, you really want to use [virt-manager](http://virt-manager.org/) to do all this)
+Add a line `192.168.100.1 razor` to `/etc/hosts` while you are at it and
+start the network with `virsh net-start razor` (in reality, you really want
+to use [virt-manager](http://virt-manager.org/) to do all this)
 
-After that, just create yourself a few VM's and set them to PXE boot from the `razor` network; don't forget to put `undionly.kpxe` and `bootstrap.ipxe` into `/var/lib/tftpboot` (see [[Installation]])
+After that, just create yourself a few VM's and set them to PXE boot from
+the `razor` network; don't forget to put `undionly.kpxe` and
+`bootstrap.ipxe` into `/var/lib/tftpboot` (see [[Installation]])
