@@ -37,6 +37,7 @@ setups but not for production use.
 * [[Writing installers]]: control how bits wind up on disk
 * [[Developer setup]]: for when you feel like hacking
 * [[Node identity]]: how Razor tells nodes apart
+* [API reference](https://github.com/puppetlabs/razor-server/blob/master/doc/api.md): available API calls
 * Reference
   * [[Tags]]
   * [[Repos]]
