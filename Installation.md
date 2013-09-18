@@ -28,7 +28,7 @@ learn how to use the Razor command line.
   source)
 * install [bsdtar](http://www.libarchive.org/) and make sure it is
   somewhere on the Razor server's `PATH`. It is used to unpack ISO images
-  that are imported with `create-image`.
+  that are imported with `create-repo`.
 
 <a id="server"/>
 ## Server setup
