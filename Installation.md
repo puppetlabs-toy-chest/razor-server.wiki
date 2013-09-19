@@ -11,28 +11,56 @@ learn how to use the Razor command line.
 <a id="prereqs"/>
 ## Prerequisites
 
-* install [jRuby 1.7.4](http://jruby.org/) - we recommend
-  [rbenv](https://github.com/sstephenson/rbenv) to manage different Rubies
-  on your machine; it also has a very simple plugin to install different
-  Ruby versions.
 * install and set up a [PostgreSQL](http://www.postgresql.org/) server
   * create a `razor` user in PostgreSQL
-  * create a `razor_dev` and a `razor_test` database in PostgreSQL
+  * create a `razor_prd`, `razor_dev` and a `razor_test` database in
+    PostgreSQL
   * verify that the user under which you are going to run the Razor server
     can connect to the razor_dev database by running `psql -h 127.0.0.1 -l
     -U razor razor_dev` - if that prints a list of databases including
     `razor_dev` you are done. Otherwise, you'll most likely need to wrangle
     with Postgres' `pg_hba`.
-* install [bundler](http://bundler.io/): run `gem install bundler`
-* install [git](http://git-scm.com/) (we are going to run the server from
-  source)
-* install [libarchive](http://www.libarchive.org/). It is used to unpack ISO images
-  that are imported with `create-repo`. Since we are using this library via 
-  [FFI](https://github.com/ffi/ffi), make sure you have the development version installed; on Red Hat
-  distributions (RHEL/CentOS/Fedora), you need to install the libarchive-devel package
+* install [libarchive](http://www.libarchive.org/). It is used to unpack
+  ISO images that are imported with `create-repo`. Since we are using this
+  library via [FFI](https://github.com/ffi/ffi), make sure you have the
+  development version installed; on Red Hat distributions
+  (RHEL/CentOS/Fedora), you need to install the libarchive-devel package
+
+[This gist](https://gist.github.com/lutter/6618013) shows what is needed to
+fulfill these prerequisites on CentOS 6.4
 
 <a id="server"/>
 ## Server setup
+
+There are two ways in which you can set up your server:
+
+* [Install server from source](#server-install-from-source): this is the
+  right approach when you want help with thedevelopment of Razor, or want
+  to follow its development closely
+* [Install server from a release](#server-install-from-release): this is
+  the easiest way to get a Razor server going
+
+In both methods, you'll have to modify `config.yaml`. The two important
+configuration settings in `config.yaml` are
+* the `database_url` in the `development` section; set that to something
+  like `'jdbc:postgresql:razor_dev?user=razor&password=secret'`
+* the `repo_store_root`. This should point to a directory where the Razor
+  server can store OS repos, and should therefore have a good amount of
+  available space
+
+<a id="server-install-from-source"/>
+### Installation from source
+
+Besides the prerequisites [above](#prereqs), you will need a few additional
+tools:
+
+* install [jRuby 1.7.4](http://jruby.org/) - we recommend
+  [rbenv](https://github.com/sstephenson/rbenv) to manage different Rubies
+  on your machine; it also has a very simple plugin to install different
+  Ruby versions.
+* install [bundler](http://bundler.io/): run `gem install bundler`
+* install [git](http://git-scm.com/) (we are going to run the server from
+  source)
 
 Run the following commands
 
@@ -43,22 +71,84 @@ Run the following commands
     cp config.yaml.sample config.yaml
     # At the very least, change development.database_url and repo_store_root
     vi config.yaml
-    # If the command below complains, read 'Troubleshooting DB connection problems' below
     rake db:migrate
     torquebox deploy
     torquebox run --bind-address 0.0.0.0
     ```
 
-The two important configuration settings in `config.yaml` are
-* the `database_url` in the `development` section; set that to something
-  like `'jdbc:postgresql:razor_dev?user=razor&password=secret'`
-* the `repo_store_root`. This should point to a directory where the Razor
-  server can store OS repos, and should therefore have a good amount of
-  available space
+If you run into any issues from the `rake db:migrate` command, make sure
+your database is set up right; some tips on that can be found at
+[[Installation#db-trouble]]
 
-You should now be able to go to `http://localhost:8080/api` and get the API
-entrypoint which will give you a JSON document that talks about
-`collections` and `commands`.
+When you want to update the server, simply run `git pull` and touch
+`$(torquebox env JBOSS_HOME)/deployments/razor-server-knob.yml.deployed`
+
+<a id="server-install-from-release"/>
+### Installation from a release
+
+Find the latest release
+[here](http://links.puppetlabs.com/razor-server-latest.zip)
+([gpg signature](http://links.puppetlabs.com/razor-server-latest.zip.sig))
+
+These instructions have been tested on a CentOS 6.4 machine - let us know
+if you use them successfully on other distributions. If you write puppet
+modules for any of this, please share.
+
+The following commands should all be run as the user that will be running
+the Razor server, and not as root.
+
+#### Install Torquebox
+
+To install [Torquebox](http://torquebox.org/getting-started/3.0.0/) run the
+following
+
+    curl -L -O http://torquebox.org/release/org/torquebox/torquebox-dist/3.0.0/torquebox-dist-3.0.0-bin.zip
+    unzip torquebox-dist-3.0.0-bin.zip -d $HOME
+
+and set a few environment variables in the user's `.bashrc`:
+
+    echo 'export TORQUEBOX_HOME=$HOME/torquebox-3.0.0' >> ~/.bashrc
+    echo 'export JBOSS_HOME=$TORQUEBOX_HOME/jboss' >> ~/.bashrc
+    echo 'export JRUBY_HOME=$TORQUEBOX_HOME/jruby' >> ~/.bashrc
+    echo 'export PATH=$JRUBY_HOME/bin:$PATH' >> ~/.bashrc
+    exec $SHELL -l
+
+Note that Torquebox ships with its own copy of JRuby; there are other ways
+to set up Torquebox. Details can be found on the
+[Torquebox site](http://torquebox.org/)
+
+#### Install the razor-server release
+
+Installing the server consists of a few steps. First download the release:
+
+    curl -L -O http://links.puppetlabs.com/razor-server-0.10.0.zip
+    unzip razor-server-0.10.0-full.knob -d razor-server-0.10.0
+    cd razor-server-0.10.0
+
+Then adapt the configuration, especially `database_url` and `repo_store_root`:
+
+    cp config.yaml.sample config.yaml
+    vi config.yaml
+
+Load the database schema:
+
+    jruby bin/razor-admin -e production migrate-database
+
+Finally deploy and start the application:
+
+    torquebox deploy --env production
+    torquebox run --bind-address=0.0.0.0
+
+The server can be stopped and started by killing `torquebox` by pressing
+Control-C in the terminal in which it is running and reissuing the
+`torquebox run --bind-address=0.0.0.0` command or by touching `$(torquebox
+env JBOSS_HOME)/deployments/razor-server-knob.yml.deployed`
+
+### Verify your installation
+After you've followed one of the above installation methods, you should be
+able to go to `http://localhost:8080/api` and get the API entrypoint which
+will give you a JSON document that talks about `collections` and
+`commands`.
 
 You also need to set up a microkernel. You can download a
 [prebuilt microkernel](http://links.puppetlabs.com/razor-microkernel-001.tar)
