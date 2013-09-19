@@ -94,8 +94,8 @@ These instructions have been tested on a CentOS 6.4 machine - let us know
 if you use them successfully on other distributions. If you write puppet
 modules for any of this, please share.
 
-The following commands should all be run as the user that will be running
-the Razor server, and not as root.
+Besides the prerequisites [above](#prereqs), we'll need to install
+Torquebox and a razor-server release.
 
 #### Install Torquebox
 
