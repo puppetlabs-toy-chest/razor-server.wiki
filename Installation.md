@@ -26,9 +26,10 @@ learn how to use the Razor command line.
 * install [bundler](http://bundler.io/): run `gem install bundler`
 * install [git](http://git-scm.com/) (we are going to run the server from
   source)
-* install [bsdtar](http://www.libarchive.org/) and make sure it is
-  somewhere on the Razor server's `PATH`. It is used to unpack ISO images
-  that are imported with `create-repo`.
+* install [libarchive](http://www.libarchive.org/). It is used to unpack ISO images
+  that are imported with `create-repo`. Since we are using this library via 
+  [FFI](https://github.com/ffi/ffi), make sure you have the development version installed; on Red Hat
+  distributions (RHEL/CentOS/Fedora), you need to install the libarchive-devel package
 
 <a id="server"/>
 ## Server setup
