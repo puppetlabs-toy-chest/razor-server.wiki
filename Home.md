@@ -23,11 +23,14 @@ of ESX systems).
 
 ***
 
-This is a [0.x release](http://semvber.org); that means that we might make
+This is a [0.x release](http://sember.org); that means that we might make
 backwards incompatible changes, especially to the database schema which
 would force you to rebuild all the machines that Razor is managing. The
 current code base is perfectlt suitable for evaluation and smaller lab
-setups but not for production use.
+setups but not for production use. Download the
+[latest release](http://links.puppetlabs.com/razor-server-latest.zip)
+([gpg signature](http://links.puppetlabs.com/razor-server-latest.zip.sig))
+and [[install it|Installation]]
 
 
 #### Pages
