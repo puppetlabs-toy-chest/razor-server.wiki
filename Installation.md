@@ -237,25 +237,20 @@ To simply try out Razor, virtual machines are perfect. If you are using
 <a id="client"/>
 ## Client setup
 
-The command line client lives in a
-[separate repo](https://github.com/puppetlabs/razor-client). We will check
-it out from there:
+Simply install it with `gem install razor-client`. Run the following to get
+a list of all the collections and commands the server knows about.
 
-```shell
-git clone https://github.com/puppetlabs/razor-client
-cd razor-client
-bundle install
-alias razor="$PWD/bin/razor -u http://razor:8080/api"
-```
+    razor -u http://razor:8080/api --help
 
 Make sure that the hostname in the URL above is correct and points to where
-your Razor server is running. You can run the client on any machine, not
-just the server. Run `razor --help` to get a list of all the collections
-and commands the server knows about.
+your Razor server is running.
 
 The client can be run under MRI Ruby; any 1.9.3 compatible Ruby should
 do. Since `jruby` is quite slow to start up, MRI actually is much more
 comfortable for the client.
+
+The source for the client lives in a
+[separate repo](https://github.com/puppetlabs/razor-client).
 
 <a id="db-trouble"/>
 ## Troubleshooting database connection problems
