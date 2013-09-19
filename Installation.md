@@ -119,9 +119,11 @@ to set up Torquebox. Details can be found on the
 
 #### Install the razor-server release
 
-Installing the server consists of a few steps. First download the release:
+Installing the server consists of a few steps. First download the release;
+you can verify it using a
+[detached GPG signature](http://links.puppetlabs.com/razor-server-latest.zip.sig)
 
-    curl -L -O http://links.puppetlabs.com/razor-server-0.10.0.zip
+    curl -L -O http://links.puppetlabs.com/razor-server-latest.zip
     unzip razor-server-0.10.0-full.knob -d razor-server-0.10.0
     cd razor-server-0.10.0
 
@@ -150,6 +152,7 @@ able to go to `http://localhost:8080/api` and get the API entrypoint which
 will give you a JSON document that talks about `collections` and
 `commands`.
 
+### Install the microkernel
 You also need to set up a microkernel. You can download a
 [prebuilt microkernel](http://links.puppetlabs.com/razor-microkernel-001.tar)
 that has been built using the code in the
