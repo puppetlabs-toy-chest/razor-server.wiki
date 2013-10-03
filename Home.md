@@ -38,6 +38,7 @@ and [[install it|Installation]]
 * [[Installation]]: how to get a Razor environment up and running
 * [[Getting started]]: using the CLI to do useful things
 * [[Writing installers]]: control how bits wind up on disk
+* [[Writing broker types]]: getting management involved
 * [[Developer setup]]: for when you feel like hacking
 * [[Node identity]]: how Razor tells nodes apart
 * [API reference](https://github.com/puppetlabs/razor-server/blob/master/doc/api.md): available API calls
