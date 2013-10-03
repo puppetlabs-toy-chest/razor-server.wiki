@@ -1,5 +1,11 @@
 Installers are structurally very simple: they consist of a (YAML) metadata
-file, and any number of templates.
+file, and any number of templates. Once you have automated the install for
+your operating system, for example, via kickstart or preseed, turning that
+into an installer is a simple exercise in writing a bit of installer
+metadata and templating some of the things that your installer does. Have a
+look at the
+[stock installers](https://github.com/puppetlabs/razor-server/tree/master/installers)
+that ship with Razor to see some examples.
 
 Installers can either be stored in the file system or in the database. To
 get started, and especially while you are developing an installer, you
