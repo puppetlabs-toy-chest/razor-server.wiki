@@ -65,6 +65,10 @@ make changes on the server:
   supported. Use `store_url("ip" => "192.168.0.1")` for that.
 * `stage_done_url`: tell the server that we are done with this stage of the
   boot sequence, and that we should boot into the next one upon reboot.
+* `broker_install_url`: a URL from which the install script for the node's
+  [[broker|Writing broker types]] can be retrieved. The
+  [os_complete.erb](https://github.com/puppetlabs/razor-server/blob/master/installers/common/os_complete.erb)
+  script, which is used by most installers, contains an example.
 
 Each boot (except for the default boot) must culminate in something akin to
 `curl <%= stage_done_url %>` before the node reboots. Omitting this will
