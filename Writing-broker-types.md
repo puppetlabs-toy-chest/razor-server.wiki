@@ -21,7 +21,11 @@ To create a broker called `sample`, do the following
    `install.erb` in the `sample.broker` directory
 1. If your broker type requires configuration data, add a
    `configuration.yaml` to your `sample.broker` directory.
-   
+
+To see examples of brokers, have a look at the
+[stock brokers](https://github.com/puppetlabs/razor-server/tree/master/brokers)
+(pun intended) that ship with Razor.
+
 ## Writing the broker install script
 
 The broker install script is generated from the `install.erb` template of
