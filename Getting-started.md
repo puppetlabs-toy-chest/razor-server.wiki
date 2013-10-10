@@ -58,7 +58,7 @@ store the policy in a JSON file:
       "root_password": "secret",
       "max_count": "20",
       "line_number": "100",
-      "tags": [{ "name": "small", "rule": ["<=", ["fact", "processorcount"], 2]]}]
+      "tags": [{ "name": "small", "rule": ["<=", ["num", ["fact", "processorcount"]], 2]}]
     }
 
 and create it on the server:
