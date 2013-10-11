@@ -20,6 +20,7 @@ learn how to use the Razor command line.
     -U razor razor_dev` - if that prints a list of databases including
     `razor_dev` you are done. Otherwise, you'll most likely need to wrangle
     with Postgres' `pg_hba`.
+    - *NOTE*: The JDBC PostgreSQL driver (upstream) only supports TCP connections, not Unix domain sockets.  The normal "ident" setup cannot work.
 * install [libarchive](http://www.libarchive.org/). It is used to unpack
   ISO images that are imported with `create-repo`. Since we are using this
   library via [FFI](https://github.com/ffi/ffi), make sure you have the
@@ -34,11 +35,11 @@ fulfill these prerequisites on CentOS 6.4
 
 There are two ways in which you can set up your server:
 
+* [Install server from a release](#server-install-from-release): this is
+  the easiest way to get a Razor server going
 * [Install server from source](#server-install-from-source): this is the
   right approach when you want help with thedevelopment of Razor, or want
   to follow its development closely
-* [Install server from a release](#server-install-from-release): this is
-  the easiest way to get a Razor server going
 
 In both methods, you'll have to modify `config.yaml`. The two important
 configuration settings in `config.yaml` are
@@ -85,6 +86,19 @@ When you want to update the server, simply run `git pull` and touch
 
 <a id="server-install-from-release"/>
 ### Installation from a release
+
+#### Install using the Puppet module
+
+The simplest way to install a release is using the Puppet module:
+
+<pre>
+] puppet module install puppetlabs/razor
+] puppet apply -e 'include razor'
+</pre>
+
+This will not update your `config.yaml`, or install the database for you.  Perform those actions normally.
+
+#### Install manually
 
 Find the latest release
 [here](http://links.puppetlabs.com/razor-server-latest.zip)
