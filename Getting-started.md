@@ -57,7 +57,7 @@ store the policy in a JSON file:
       "hostname": "host${id}.example.com",
       "root_password": "secret",
       "max_count": "20",
-      "line_number": "100",
+      "rule_number": "100",
       "tags": [{ "name": "small", "rule": ["<=", ["num", ["fact", "processorcount"]], 2]}]
     }
 
