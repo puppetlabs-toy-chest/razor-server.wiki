@@ -36,12 +36,12 @@ and [[install it|Installation]]
 #### Pages
 
 * [[Installation]]: how to get a Razor environment up and running
-* [[Getting Started]]: create basic objects, load a repo, and declare a broker, to get started with Razor
-* [[Writing Installers]]: control how bits wind up on disk
-* [[Writing Broker Types]]: getting management involved
-* [[Developer Setup]]: for when you feel like hacking
-* [[Node Identity]]: how Razor tells nodes apart
-* [API Reference](https://github.com/puppetlabs/razor-server/blob/master/doc/api.md): available API calls
+* [[Getting started]]: create basic objects, load a repo, and declare a broker, to get started with Razor
+* [[Writing installers]]: control how bits wind up on disk
+* [[Writing broker types]]: getting management involved
+* [[Developer setup]]: for when you feel like hacking
+* [[Node identity]]: how Razor tells nodes apart
+* [API reference](https://github.com/puppetlabs/razor-server/blob/master/doc/api.md): available API calls
 * Reference
   * [[Tags]]
   * [[Repos]]
