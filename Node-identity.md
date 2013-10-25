@@ -26,8 +26,8 @@ between your nodes.
 Currently, Razor gets the following pieces of information from iPXE to
 guide its decision about when a node is a certain known node, and when it
 is a completely new node; this data is collectively called the hardware
-information (hw_info) of the node. This information is updated every time a
-node boots.
+information (`hw_info`) of the node. This information is updated every time
+a node boots.
 
 * MAC addresses of all the NIC's; actually the MAC addresses of the first
   `nic_max` network interfaces, a parameter you can pass in when you
@@ -36,10 +36,22 @@ node boots.
   [uuid](http://ipxe.org/cfg/uuid) as reported by the SMBIOS
 
 When `bootstrap.ipxe` contacts the server, it sends the above pieces of
-hardware information, and the server goes looking for a known node whose
-hardware information contains at least one of these values. If there is no
-such node, Razor assumes it's seeing a new node; if there is more than one,
-Razor will complain and not continue booting that node.
+hardware information; the setting `match_nodes_on` in `config.yaml`
+determines which of these pieces is used to identify a node. By default,
+only `mac`, the MAC addresses, are used. The server goes looking for a
+known node whose hardware information contains at least one of these
+values. If there is no such node, Razor assumes it's seeing a new node; if
+there is more than one, Razor will complain and not continue booting that
+node.
+
+The `match_nodes_on` configuration should contain all the hardware
+information that is unique across all machines that Razor manages (or empty
+on machines where it is not set) Some vendors fill in some of these values
+with nonsense values, for example, set the asset tag to `no asset tag`. In
+these cases, matching on asset tag would make Razor think all those nodes
+are really just one node, and the rest of the hardware on that node changes
+quickly. In this situation, `match_nodes_on` _must_ not contain `asset` to
+avoid confusing Razor.
 
 ### How to confuse Razor about node identity
 
