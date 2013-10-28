@@ -45,9 +45,8 @@ responsible for handing a node off to a config management system, usually
 With that set up, we can create a policy. Policies tie all the other bits
 and pieces in Razor together, and are what gets ultimately applied to a
 host. Since a command line to create a policy would be quite a mouthful, we
-store the policy in a JSON file:
+store the policy in a JSON file, say `policy.json`:
 
-    # policy.json
     {
       "name": "some-os-for-small",
       "repo": { "name": "some-os" },
