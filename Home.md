@@ -37,6 +37,7 @@ and [[install it|Installation]]
 
 * [[Installation]]: how to get a Razor environment up and running
 * [[Getting started]]: create basic objects, load a repo, and declare a broker, to get started with Razor
+* [[Common Problems and Solutions]]: solutions to some of the more common issues
 * [[Installing Windows]]: how to set up Razor for automated installation of Windows
 * [[Writing installers]]: control how bits wind up on disk
 * [[Writing broker types]]: getting management involved
