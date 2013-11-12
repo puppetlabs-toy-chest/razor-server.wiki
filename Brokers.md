@@ -17,6 +17,7 @@ From http://razor:8080/api:
   name: "my_puppet"
   spec: "/razor/v1/collections/brokers/member"
 ```
+[Create brokers via api.](https://github.com/puppetlabs/razor-server/blob/master/doc/api.md#create-broker)
 
 ### Custom Brokers
 
