@@ -1,6 +1,7 @@
 Brokers are responsible for handing a node off to a config management system, like Puppet and Chef.
 
 ## Broker Types
+
 Currently, two broker types are available: noop and puppet. Noop broker does nothing. Puppet broker does what you would expect it to do.
 
 To create noop broker via razor client:
@@ -18,6 +19,7 @@ From http://razor:8080/api:
 ```
 
 ## Custom Brokers
+
 Add a custom broker: https://github.com/puppetlabs/razor-server/wiki/Writing-broker-types
 
 In the future, this page plans on being a lot more useful.
