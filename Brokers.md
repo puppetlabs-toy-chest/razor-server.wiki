@@ -21,6 +21,6 @@ From http://razor:8080/api:
 
 ### Custom Brokers
 
-Add a custom broker: https://github.com/puppetlabs/razor-server/wiki/Writing-broker-types
+[Add a custom broker.](https://github.com/puppetlabs/razor-server/wiki/Writing-broker-types)
 
 In the future, this page plans on being a lot more useful.
