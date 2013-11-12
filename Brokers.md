@@ -1,6 +1,6 @@
 Brokers are responsible for handing a node off to a config management system, like Puppet and Chef.
 
-## Broker Types
+### Broker Types
 
 Currently, two broker types are available: noop and puppet. Noop broker does nothing. Puppet broker does what you would expect it to do.
 
@@ -18,7 +18,7 @@ From http://razor:8080/api:
   spec: "/razor/v1/collections/brokers/member"
 ```
 
-## Custom Brokers
+### Custom Brokers
 
 Add a custom broker: https://github.com/puppetlabs/razor-server/wiki/Writing-broker-types
 
