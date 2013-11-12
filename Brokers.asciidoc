@@ -1,7 +1,10 @@
-Currently, two broker types are available: noop and puppet.
+Brokers are responsible for handing a node off to a config management system, like Puppet and Chef.
+Currently, two broker types are available: noop and puppet. Noop broker does nothing.
 
 To create noop broker via razor client:
-
+```
+razor create-broker --name=noop --broker-type=noop
+```
 To create puppet broker via razor client:
 ```
 razor create-broker --name=my_puppet --broker-type=puppet
