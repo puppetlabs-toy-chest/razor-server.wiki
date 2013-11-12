@@ -1,4 +1,4 @@
-Brokers are responsible for handing a node off to a config management system, like Puppet and Chef.
+Brokers are responsible for handing a node off to a config management system, like Puppet or Chef.
 
 ### Broker Types
 
