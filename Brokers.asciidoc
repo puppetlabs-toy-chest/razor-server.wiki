@@ -14,3 +14,4 @@ From http://razor:8080/api:
   name: "my_puppet"
   spec: "/razor/v1/collections/brokers/member"
 ```
+In the future, this page plans on being a lot more useful.
