@@ -1,0 +1,13 @@
+Currently, two broker types are available: noop and puppet.
+
+To create noop broker via razor client:
+
+To create puppet broker via razor client:
+```
+razor create-broker --name=my_puppet --broker-type=puppet
+From http://razor:8080/api:
+
+    id: "http://razor:8080/api/collections/brokers/my_puppet"
+  name: "my_puppet"
+  spec: "/razor/v1/collections/brokers/member"
+```
