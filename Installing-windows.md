@@ -5,10 +5,15 @@ Windows support is *ALPHA* quality.  Expect this to be buggy, missing features, 
 For licensing reasons, you will need to have your own copies of Windows available: both the installer content, and of the [Windows Assessment and Deployment](http://msdn.microsoft.com/en-us/library/windows/hardware/hh825486.aspx) toolkit, containing the Windows PE environment used to automate the Windows installer.
 
 The Windows installer support has been testing with:
- * WinPE amd64 built on Windows 8.0 amd64
+ * WinPE 4 amd64 built on Windows 8.0 amd64
  * VMWare Fusion VM
  * Windows 8 Professional installed to VM
 
+# WARNING
+
+WinPE 5, shipped with Windows 8.1 and the latest ADK, is not yet supported by wimboot.  [As of 2013-11-15 this problem is understood by the upstream developers](http://lists.ipxe.org/pipermail/ipxe-devel/2013-November/002936.html) and a fix should shortly be available.  Once that is released upstream we will upgrade our installer to support it.
+
+# Getting Started
 Right now it is necessary that your DHCP server and your Razor server be on the same IP address, or that you forward HTTP on port 8080 from the DHCP server to the Razor server.  I hope to discover a good way to fix this in future.
 
 # Setting up for Windows installation
