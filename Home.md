@@ -45,6 +45,7 @@ and [[install it|Installation]]
 * [[Node identity]]: how Razor tells nodes apart
 * [API reference and use](https://github.com/puppetlabs/razor-server/blob/master/doc/api.md): how to use the Razor query and command APIs
 * Reference
+  * [[Configuration]]
   * [[Tags]]
   * [[Repos]]
   * [[Installers]]
