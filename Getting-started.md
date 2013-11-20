@@ -26,14 +26,17 @@ To use Razor, you will need to create a few basic objects on the
 server. Most importantly, you'll want to load at least one repo into the
 server and declare a broker:
 
-    razor create-repo --name=some-os --iso-url http://some.where/some-os.iso
+    razor create-repo --name=centos-6.4 --iso-url http://some.where/centos.iso
 
 All the objects you use with Razor are identified by a name, which has to
 be unique (i.e., there can only be one repo called 'sles-11') The repo
 contains the actual bits that are used when installing a node; the
 instructions for installation are contained in installers, and Razor comes
 with a few predefined installers to get you started. They can be found in
-the `installers/` directory in the `razor-server` repo.
+the `installers/` directory in the `razor-server` repo, and can all be used
+by simply mentioning their name in a policy as described below, including
+the `vmware_esxi` installer; the one exception to this is the Windows
+installer, which requires [[additional preparation|Installing-windows]].
 
 Besides repos and installers, you'll also need a broker; brokers are
 responsible for handing a node off to a config management system, usually
@@ -48,9 +51,9 @@ host. Since a command line to create a policy would be quite a mouthful, we
 store the policy in a JSON file, say `policy.json`:
 
     {
-      "name": "some-os-for-small",
-      "repo": { "name": "some-os" },
-      "installer": { "name": "some-os-installer" },
+      "name": "centos-for-small",
+      "repo": { "name": "centos-6.4" },
+      "installer": { "name": "centos" },
       "broker": { "name": "noop" },
       "enabled": true,
       "hostname": "host${id}.example.com",
@@ -65,7 +68,7 @@ and create it on the server:
     razor create-policy --json policy.json
 
 With that, the first 20 nodes with no more than two processors that boot
-will get the some-os-for-small policy applied to them.
+will get the `centos-for-small` policy applied to them.
 
 <a id="nodes"/>
 ## Investigating what's on your server
