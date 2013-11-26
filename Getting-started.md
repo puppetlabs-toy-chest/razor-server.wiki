@@ -8,16 +8,31 @@ This page explains the most important commands for getting started. We
 assume that you have a Razor server up and running (if not, go to
 [[Installation]])
 
-To set up the client, you need a 1.9.3 Ruby (MRI is fine for this) and then
-run the following commands:
+### Installing the command line client
 
-    ```shell
-    git clone https://github.com/puppetlabs/razor-client
-    cd razor-client
-    bundle install
-    alias razor="$PWD/bin/razor -u http://razor:8080/api"
-    ```
-The last command assumes that your Razor server is running on the host `razor`.
+The [command line client](https://github.com/puppetlabs/razor-client) is a
+small utility that makes interacting with the Razor server's REST API more
+convenient. As the server and the client only communicate over HTTP, there
+is no need to run the client on the same machine as the server, and running
+the client locally is generally preferrable.
+
+The client requires that a Ruby is installed that is compatible with Ruby
+1.9.3; compared to the Razor server, there is no need to run the client
+under jRuby, and using a Ruby interpreter with a faster startup time, like
+MRI Ruby is usually more convenient.
+
+The client is distributed as a gem and can be installed with
+
+    gem install razor-client
+
+and can be pointed at the Razor server either by speciying the server's API
+URL with the `--url` option, or by setting the `RAZOR_API` environment
+variable. The following two commands have the same effect and list all
+nodes on the server `http://razor:8080/api`:
+
+    razor --url http://razor:8080/api nodes
+
+    RAZOR_API=http://razor:8080/api razor nodes
 
 <a id="basic-creation"/>
 ## Creating basic objects
