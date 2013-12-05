@@ -55,7 +55,7 @@ configuration settings in `config.yaml` are
 Besides the prerequisites [above](#prereqs), you will need a few additional
 tools:
 
-* install [jRuby 1.7.4](http://jruby.org/) - we recommend
+* install [jRuby 1.7.8](http://jruby.org/) - we recommend
   [rbenv](https://github.com/sstephenson/rbenv) to manage different Rubies
   on your machine; it also has a very simple plugin to install different
   Ruby versions.
@@ -113,15 +113,15 @@ Torquebox and a razor-server release.
 
 #### Install Torquebox
 
-To install [Torquebox](http://torquebox.org/getting-started/3.0.0/) run the
+To install [Torquebox](http://torquebox.org/getting-started/3.0.1/) run the
 following
 
-    curl -L -O http://torquebox.org/release/org/torquebox/torquebox-dist/3.0.0/torquebox-dist-3.0.0-bin.zip
-    unzip torquebox-dist-3.0.0-bin.zip -d $HOME
+    curl -L -O http://torquebox.org/release/org/torquebox/torquebox-dist/3.0.1/torquebox-dist-3.0.1-bin.zip
+    unzip torquebox-dist-3.0.1-bin.zip -d $HOME
 
 and set a few environment variables in the user's `.bashrc`:
 
-    echo 'export TORQUEBOX_HOME=$HOME/torquebox-3.0.0' >> ~/.bashrc
+    echo 'export TORQUEBOX_HOME=$HOME/torquebox-3.0.1' >> ~/.bashrc
     echo 'export JBOSS_HOME=$TORQUEBOX_HOME/jboss' >> ~/.bashrc
     echo 'export JRUBY_HOME=$TORQUEBOX_HOME/jruby' >> ~/.bashrc
     echo 'export PATH=$JRUBY_HOME/bin:$PATH' >> ~/.bashrc
