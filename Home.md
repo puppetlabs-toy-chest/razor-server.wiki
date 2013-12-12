@@ -39,6 +39,7 @@ and [[install it|Installation]]
 * [[Getting started]]: create basic objects, load a repo, and declare a broker, to get started with Razor
 * [[Common Problems and Solutions]]: solutions to some of the more common issues
 * [[Installing Windows]]: how to set up Razor for automated installation of Windows
+* [[IPMI Support]]: how to configure and use the preview IPMI support
 * [[Writing installers]]: control how bits wind up on disk
 * [[Writing broker types]]: getting management involved
 * [[Developer setup]]: for when you feel like hacking
