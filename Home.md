@@ -44,6 +44,7 @@ and [[install it|Installation]]
 * [[Writing broker types]]: getting management involved
 * [[Developer setup]]: for when you feel like hacking
 * [[Node identity]]: how Razor tells nodes apart
+* [[Securing the Server]]: how to control how Razor is accessed
 * [API reference and use](https://github.com/puppetlabs/razor-server/blob/master/doc/api.md): how to use the Razor query and command APIs
 * Reference
   * [[Configuration]]
