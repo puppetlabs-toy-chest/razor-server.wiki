@@ -27,4 +27,6 @@ has details on how to configure that.
 
 Authentication information is configured in `shiro.ini` in the server's
 root directory. The configuration format is described in the
-[Shiro documentation](http://shiro.apache.org/configuration.html)
+[Shiro documentation](http://shiro.apache.org/configuration.html).
+
+You can also find some example shiro configuration files for interfacing to external data sources such as Active Directory or a JDBC supported database in the distribution.
