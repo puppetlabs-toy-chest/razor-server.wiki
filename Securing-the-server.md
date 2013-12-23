@@ -3,6 +3,18 @@ consisting of the web server itself (embedded in Torquebox) and the
 PostgreSQL database; as such, access to these components can be secured by
 the usual means of operating system security.
 
+## RBAC IS DISABLED BY DEFAULT!
+
+This is for compatibility with older deployments; a configuration file from the previous release will cause all RBAC to be disabled by default, and your server will work the same way as before.
+
+To enable it, there are two settings in your `config.yaml` to make:
+
+    auth:
+      enabled: true  # or false
+      config:  shiro.ini  # relative to the Razor root, or give an absolute path
+
+## Details
+
 Over the network, Razor exposes a RESTful API via HTTP; the API actually
 consists of two parts: one, mapped underneath `/api` meant to control the
 provisioning process to which administrators connect to create policies,
