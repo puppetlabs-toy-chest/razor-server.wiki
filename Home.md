@@ -40,7 +40,7 @@ and [[install it|Installation]]
 * [[Common Problems and Solutions]]: solutions to some of the more common issues
 * [[Installing Windows]]: how to set up Razor for automated installation of Windows
 * [[IPMI Support]]: how to configure and use the preview IPMI support
-* [[Writing installers]]: control how bits wind up on disk
+* [[Writing recipes]]: control how nodes get installed
 * [[Writing broker types]]: getting management involved
 * [[Developer setup]]: for when you feel like hacking
 * [[Node identity]]: how Razor tells nodes apart
@@ -50,7 +50,7 @@ and [[install it|Installation]]
   * [[Configuration]]
   * [[Tags]]
   * [[Repos]]
-  * [[Installers]]
+  * [[Recipes]]
   * [[Brokers]]
   * [[Policies]]
   * [[Nodes]]

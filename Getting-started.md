@@ -46,14 +46,14 @@ server and declare a broker:
 All the objects you use with Razor are identified by a name, which has to
 be unique (i.e., there can only be one repo called 'sles-11') The repo
 contains the actual bits that are used when installing a node; the
-instructions for installation are contained in installers, and Razor comes
-with a few predefined installers to get you started. They can be found in
-the `installers/` directory in the `razor-server` repo, and can all be used
-by simply mentioning their name in a policy as described below, including
-the `vmware_esxi` installer; the one exception to this is the Windows
+instructions for installation are contained in recipes, and Razor comes
+with a few predefined recipes to get you started. They can be found in the
+`recipes/` directory in the `razor-server` repo, and can all be used by
+simply mentioning their name in a policy as described below, including the
+`vmware_esxi` installer; the one exception to this is the Windows
 installer, which requires [[additional preparation|Installing-windows]].
 
-Besides repos and installers, you'll also need a broker; brokers are
+Besides repos and recipes, you'll also need a broker; brokers are
 responsible for handing a node off to a config management system, usually
 [Puppet](https://github.com/puppetlabs/puppet). We'll set up a simple
 `noop` broker, that does nothing:
@@ -68,7 +68,7 @@ store the policy in a JSON file, say `policy.json`:
     {
       "name": "centos-for-small",
       "repo": { "name": "centos-6.4" },
-      "installer": { "name": "centos" },
+      "recipe": { "name": "centos" },
       "broker": { "name": "noop" },
       "enabled": true,
       "hostname": "host${id}.example.com",
@@ -120,7 +120,7 @@ can be used to get more information about the node via `razor nodes
 and `razor nodes 5254000d97f0 log` displays the log of that node:
 
           Event: "boot"
-      Installer: "microkernel"
+         Recipe: "microkernel"
        Template: "boot"
           Repo: "microkernel"
       Timestamp: 1377104696
@@ -137,9 +137,9 @@ and `razor nodes 5254000d97f0 log` displays the log of that node:
        Severity: "info"
 
           Event: "boot"
-      Installer: "redhat"
+         Recipe: "redhat"
        Template: "boot_install"
-          Repo: "fedora-19"
+           Repo: "fedora-19"
       Timestamp: 1377105319
        Severity: "info"
 

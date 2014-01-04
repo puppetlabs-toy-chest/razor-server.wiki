@@ -1,11 +1,7 @@
-**Big fat warning: the information on this page is subject to change. While
-  we don't anticipate radically changing the underlying concepts, the
-  details of syntax etc. still might change**
-
-Installers (aka models) control how installation on a node happens. An
-installer consists of a metadata file, and a number of ERB
-templates. Currently, the metadata file is a YAML file with the following
-syntax:
+Recipes control the actions that Razor performs on a node, most commonly
+installation of an operating system. A recipe consists of a metadata file,
+and a number of ERB templates. Currently, the metadata file is a YAML file
+with the following syntax:
 
     name: some_os
     os_version: 42
@@ -18,7 +14,7 @@ syntax:
 The `name`, `os_version`, and `description` fields should be self
 explanatory. The `boot_sequence` governs how Razor should respond to
 repeated boot requests of a node. In the above example, on the first boot
-request after a policy using this installer has been bound to the node, the
+request after a policy using this recipe has been bound to the node, the
 server will respond with the `boot_install.erb` template, on the second
 boot request with the `boot_again.erb` template, and on all following
 requests with the `boot_local.erb` template.
@@ -28,7 +24,7 @@ Templates are looked for in the following directories, in this order:
  2. `$name`
  3. `common`
 
-These directories are taken relative to the `installer_paths` configuration
+These directories are taken relative to the `recipe_path` configuration
 setting, which is a colon separated list of directories.
 
 Templates can use the following helper functions:
