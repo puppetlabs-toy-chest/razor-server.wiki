@@ -73,13 +73,15 @@ Run the following commands
     # At the very least, change development.database_url and repo_store_root
     vi config.yaml
     rake db:migrate
-    torquebox deploy
+    torquebox deploy --env production
     torquebox run --bind-address 0.0.0.0
     ```
 
 If you run into any issues from the `rake db:migrate` command, make sure
 your database is set up right; some tips on that can be found at
 [[Installation#db-trouble]]
+
+If your torquebox runs, but is not giving any useful answer on requests to the http://localhost:8080/api URL (error 404 Resource not found) stop torquebox and redploy using the --env parameter giving the environment you want to use. After a restart torquebox should answer as expected.
 
 When you want to update the server, simply run `git pull` and touch
 `$(torquebox env JBOSS_HOME)/deployments/razor-server-knob.yml.deployed`
