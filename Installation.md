@@ -170,7 +170,7 @@ will give you a JSON document that talks about `collections` and
 
 ### Install the microkernel
 You also need to set up a microkernel. You can download a
-[prebuilt microkernel](http://links.puppetlabs.com/razor-microkernel-001.tar)
+[prebuilt microkernel](http://links.puppetlabs.com/razor-microkernel-latest.tar)
 that has been built using the code in the
 [razor-el-mk](https://github.com/puppetlabs/razor-el-mk) and is based on
 [Fedora 18](http://get.fedoraproject.org/). The microkernel needs to be
