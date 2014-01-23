@@ -1,12 +1,12 @@
 Razor reads its configuration from a YAML file. The location of that file
 can be set through the `RAZOR_CONFIG` environment variable. If that is not
-set, Razor looks for a file `config.yaml` in its toplevel directory (the
-one containing `config.ru`)
+set, Razor looks for the file `config.yaml` in its top level directory (the
+one containing `config.ru`).
 
 The settings that can be changed with this file are documented in the
 sample configuration file [`config.yaml.sample`](https://github.com/puppetlabs/razor-server/blob/master/config.yaml.sample)
 
-The most important settings are
+These are the most important settings:
 
 <dl>
   <dt><code>database_url</code></dt>
