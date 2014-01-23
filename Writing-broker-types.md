@@ -30,7 +30,7 @@ To see examples of brokers, have a look at the
 
 The broker install script is generated from the `install.erb` template of
 your broker, and should generally return a valid shell script, since
-recipes generally perform the handoff to the broker by running a command
+tasks generally perform the handoff to the broker by running a command
 like `curl -s <%= broker_install_url %> | /bin/bash`; the server makes sure
 that the `GET` request to `broker_install_url` returns the broker's install
 script, after interpolating the template.
