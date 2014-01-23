@@ -198,7 +198,7 @@ them, e.g. using the fact that iPXE sets DHCP option 175).
 
 ### Using dnsmasq as Your PXE and TFTP Server
 
-1. In [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html),
+In [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html),
 set these configurations settings. Note that this works for dnsmasq 2.45. Also, iPXE sets option 175, mark it for network IPXEBOOT.
 
     dhcp-match=IPXEBOOT,175
@@ -208,8 +208,7 @@ set these configurations settings. Note that this works for dnsmasq 2.45. Also, 
     enable-tftp
     tftp-root=/var/lib/tftpboot
 
-2. Copy `undionly.kpxe` and `bootstrap.ipxe` to
-`/var/lib/tftpboot`.
+Copy `undionly.kpxe` and `bootstrap.ipxe` to `/var/lib/tftpboot`.
 
 ### Using ISC DHCP as Your DHCP Server
 
