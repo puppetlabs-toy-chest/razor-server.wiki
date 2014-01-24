@@ -199,7 +199,7 @@ them, e.g. using the fact that iPXE sets DHCP option 175).
 ### Using dnsmasq as Your PXE and TFTP Server
 
 In [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html),
-set these configurations settings. Note that this works for dnsmasq 2.45. Also, iPXE sets option 175, mark it for network IPXEBOOT.
+set these configurations settings. Note that this works for dnsmasq 2.45. Also, iPXE sets option 175; mark it for network IPXEBOOT.
 
     dhcp-match=IPXEBOOT,175
     dhcp-boot=net:IPXEBOOT,bootstrap.ipxe
