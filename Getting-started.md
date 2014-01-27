@@ -65,6 +65,7 @@ responsible for handing a node off to a config management system, usually
     razor create-broker --name=noop --broker-type=noop
 
 *Create Policy*
+
 After a broker is set up, you can create a policy. Policies tie all the other bits
 and pieces in Razor together, and are ultimately applied to a
 host. Since a command line to create a policy would be quite a mouthful,
