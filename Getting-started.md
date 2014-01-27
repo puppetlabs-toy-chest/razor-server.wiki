@@ -56,6 +56,7 @@ simply mentioning their name in a policy. This is described below, and includes 
 installer, which requires [[additional preparation|Installing-windows]].
 
 *Create Broker*
+
 Besides repos and tasks, you'll also need a broker; brokers are
 responsible for handing a node off to a config management system, usually
 [Puppet](https://github.com/puppetlabs/puppet). The following sets up a simple
