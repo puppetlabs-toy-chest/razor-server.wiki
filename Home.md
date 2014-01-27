@@ -56,3 +56,5 @@ and [[install it|Installation]].
   * [[Brokers]]
   * [[Policies]]
   * [[Nodes]]
+
+For `alias` and `aliasmatch` to work, each will need a corresponding '< Directory /path/to/directory>' or '<Location /path/to/directory>' block.
