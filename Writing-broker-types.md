@@ -38,7 +38,7 @@ script, after interpolating the template.
 In the `install.erb` template, you have access to two objects: `node` and
 `broker`. The `node` object gives you access to things like the node's
 facts as `node.facts["foo"]`, the node's tags via `node.tags`,
-etc. [FIXME: clarify this]
+etc. 
 
 The `broker` object gives you access to the configuration settings: if your
 `configuration.yaml` specifies that a setting `version` must be provided
