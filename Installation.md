@@ -188,8 +188,8 @@ Put the following files into your TFTP server's directory (usually
   the bootstrap script, and must be the hostname that your machines will
   use to reach the server when they boot. The `nic_max` parameter indicates
   the maximum number of NICs for which `bootstrap.ipxe` will report MACs
-  [back to the server](Node-identity). It is optional and defaults to
-  4. This is also the maximum number of NICs on which `bootstrap.ipxe` will
+  [back to the server](Node-identity). It is optional and defaults to 4.
+  This is also the maximum number of NICs on which `bootstrap.ipxe` will
   attempt to perform DHCP.
 
 Set your DHCP server to boot machines into `undionly.kpxe` if they are not
