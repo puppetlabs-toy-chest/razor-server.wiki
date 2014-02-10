@@ -175,8 +175,7 @@ subdirectory called microkernel with its contents.
 
 You must also set your machines to PXE boot. Without PXE booting, Razor has no way to interact with a system. This is OK if the node has already been enrolled with Razor and is installed, but it will prevent any changes on the server (for example, an attempt to reinstall the system) from having any effect on the node. Razor relies on "seeing" when a machine boots and starts all its interactions with a node during a node's boot.
 
- Razor expects that
-machines boot into iPXE. This should be a one-time setup.
+This should be a one-time setup.
 
 Put the following files into your TFTP server's directory (usually
 `/var/lib/tftpboot` or `/tftpboot`):
