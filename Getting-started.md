@@ -8,6 +8,10 @@ This page explains the most important commands for getting started. We
 assume that you have a Razor server up and running. If not, go to
 [[Installation]]).
 
+Note: When you run Razor commands, you might get this warning: "MultiJson is using the default adapter (ok_json). We recommend loading a different JSON library to improve performance."
+
+This situation is completely harmless. However, if you are using Ruby 1.8.7, you can install a separate JSON library (such as `gem install json_pure`) to make the warning go away.
+
 ### Installing the Command Line Client
 
 The [command line client](https://github.com/puppetlabs/razor-client) is a
