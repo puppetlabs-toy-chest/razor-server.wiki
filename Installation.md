@@ -12,10 +12,9 @@ This section describes how to get Razor set up and running. Once you've complete
 ## Prerequisites Setup
 
 * Install and set up a [PostgreSQL](http://www.postgresql.org/) server.
-  1. Create a `razor` user in PostgreSQL.
-  1. Create a `razor_prd`, `razor_dev` and a `razor_test` database in
-    PostgreSQL.
-  1. Verify that the user who will run the Razor server can connect to the razor_dev database by running `psql -h 127.0.0.1 -l -U razor razor_dev`. If this command prints a list of databases including `razor_dev` you're done. Otherwise, you'll most likely need to wrangle with Postgres' `pg_hba`.
+  1. Create a user in PostgreSQL.
+  2. Create a database in PostgreSQL. You can name it whatever you like. For these steps, we'll refer to it as razor_test. 
+  3. Verify that the user who will run the Razor server can connect to the razor database by running `psql -h 127.0.0.1 -l -U razor razor_test`. If this command prints a list of databases including `razor_test`, you're done. Otherwise, you'll most likely need to wrangle with Postgres' `pg_hba`.
     - *NOTE*: The JDBC PostgreSQL driver (upstream) only supports TCP connections, not Unix domain sockets.  The normal "ident" setup cannot work.
 * Install [libarchive](http://www.libarchive.org/). It's used to unpack
   ISO images that are imported with `create-repo`. Since we're using this
