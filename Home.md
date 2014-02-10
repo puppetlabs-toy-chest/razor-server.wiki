@@ -25,7 +25,7 @@ We'd like to hear from you. Find us here for feedback and questions:
 
 ***
 
-This Razor technical preview is a [0.x release](http://sember.org). This means that we might make
+This Razor Tech Preview is a [0.x release](http://sember.org). This means that we might make
 backwards incompatible changes, especially to the database schema, that
 could require you to rebuild all the machines that Razor is managing. Therefore, the
 current code base is perfectly suitable for evaluation and smaller lab
