@@ -13,17 +13,14 @@ This section describes how to get Razor set up and running. Once you've complete
 
 * Install and set up a [PostgreSQL](http://www.postgresql.org/) server.
   1. Create a user in PostgreSQL.
-  2. Create a database in PostgreSQL. You can name it whatever you like. For these steps, we'll refer to it as razor_test. 
-  3. Verify that the user who will run the Razor server can connect to the razor database by running `psql -h 127.0.0.1 -l -U razor razor_test`. If this command prints a list of databases including `razor_test`, you're done. Otherwise, you'll most likely need to wrangle with Postgres' `pg_hba`.
-    - *NOTE*: The JDBC PostgreSQL driver (upstream) only supports TCP connections, not Unix domain sockets.  The normal "ident" setup cannot work.
+  2. Create a database in PostgreSQL. You can name it whatever you like. For these steps, we'll refer to it as razor. 
+  3. Verify that the user who will run the Razor server can connect to the razor database by running `psql -h 127.0.0.1 -l -U razor razor`. If this command prints a list of databases including `razor`, you're done. Otherwise, you'll most likely need to wrangle with the PostgreSQL access control rules in `pg_hba.conf`.
+    - *NOTE*: The JDBC PostgreSQL driver (upstream) only supports TCP connections, not Unix domain sockets.
 * Install [libarchive](http://www.libarchive.org/). It's used to unpack
   ISO images that are imported with `create-repo`. Since we're using this
   library via [FFI](https://github.com/ffi/ffi), make sure you have the
   development version installed; on Red Hat distributions
   (i.e., RHEL/Fedora), you need to install the libarchive-devel package.
-
-[This gist](https://gist.github.com/lutter/6618013) shows what's needed to
-fulfill these prerequisites on CentOS 6.4.
 
 <a id="server"/>
 ## Server Setup
@@ -37,8 +34,8 @@ There are two ways you can set up your server:
 
 In both methods, you'll have to modify `config.yaml`. The two important
 configuration settings in `config.yaml`:
-* The `database_url` in the `development` section; set that to something
-  like `'jdbc:postgresql:razor_dev?user=razor&password=secret'`.
+* The `database_url` in the `production` section; set that to something
+  like `'jdbc:postgresql:razor?user=razor&password=secret'`.
 * The `repo_store_root`. This should point to a directory where the Razor
   server can store OS repos, and should therefore have a good amount of
   available space.
@@ -57,20 +54,15 @@ tools:
 
 Run the following commands:
 
-    ```bash
     git clone https://github.com/puppetlabs/razor-server.git
     cd razor-server
     bundle install
     cp config.yaml.sample config.yaml
-    # At the very least, change development.database_url and repo_store_root
+    # At the very least, change production.database_url and repo_store_root
     vi config.yaml
     ./bin/razor-admin -e production migrate-database
     torquebox deploy --env production
     torquebox run --bind-address 0.0.0.0
-    ```
-
-If you run into any issues from the `rake db:migrate` command, make sure
-your database is set up correctly; some tips on that can be found in the section on [database troubleshooting below](#db-trouble).
 
 If your TorqueBox runs, but is not giving any useful answer on requests to the http://localhost:8080/api URL, for example, if you get error 404 Resource not found, stop TorqueBox. Then, redploy TorqueBox using the --env parameter and give the environment you want to use. After a restart, TorqueBox should answer as expected.
 
@@ -163,7 +155,7 @@ You also need to set up a microkernel. You can download a
 [prebuilt microkernel](http://links.puppetlabs.com/razor-microkernel-latest.tar)
 that has been built using the code in the
 [razor-el-mk](https://github.com/puppetlabs/razor-el-mk) and is based on
-[Fedora 18](http://get.fedoraproject.org/). The microkernel needs to be
+[Fedora 19](http://get.fedoraproject.org/). The microkernel needs to be
 manually put into your repo_store_root directory and cannot
 be added using the API. If you downloaded the prebuilt microkernel above,
 simply extract it into your repo_store_root directory. Doing so will create a
@@ -196,21 +188,7 @@ Set your DHCP server to boot machines into `undionly.kpxe` if they are not
 using iPXE, and to boot `bootstrap.ipxe` if they are (you can distinguish
 them, e.g. using the fact that iPXE sets DHCP option 175).
 
-### Using dnsmasq as Your PXE and TFTP Server
-
-In [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html),
-set these configurations settings. Note that this works for dnsmasq 2.45. Also, iPXE sets option 175; mark it for network IPXEBOOT.
-
-    dhcp-match=IPXEBOOT,175
-    dhcp-boot=net:IPXEBOOT,bootstrap.ipxe
-    dhcp-boot=undionly.kpxe
-    # TFTP setup
-    enable-tftp
-    tftp-root=/var/lib/tftpboot
-
-Copy `undionly.kpxe` and `bootstrap.ipxe` to `/var/lib/tftpboot`.
-
-### Using ISC DHCP as Your DHCP Server
+### Using ISC DHCP as Your DHCP Server (recommended)
 
 If you are using a ISC DHCP server as your DHCP server, the following
 configuration settings can be used to redirect servers to your TFTP server
@@ -230,6 +208,20 @@ they are already running iPXE:
     }
 
 *Note* next-server and subnet IPs have to be adapted to your environment.
+
+### Using dnsmasq as Your PXE and TFTP Server
+
+In [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html),
+set these configurations settings. Note that this works for dnsmasq 2.45. Also, iPXE sets option 175; mark it for network IPXEBOOT.
+
+    dhcp-match=IPXEBOOT,175
+    dhcp-boot=net:IPXEBOOT,bootstrap.ipxe
+    dhcp-boot=undionly.kpxe
+    # TFTP setup
+    enable-tftp
+    tftp-root=/var/lib/tftpboot
+
+Copy `undionly.kpxe` and `bootstrap.ipxe` to `/var/lib/tftpboot`.
 
 ### Using libvirt Machines
 
@@ -265,21 +257,17 @@ database is running on `localhost`, that the database user is `razor`, and
 that the database is called `razor_dev`. Everything else is an advanced
 setup.
 
-1. Check that the JDBC URL in your `config.yaml` is enclosed in single quotes.
+1. Check [that your `pg_hba.conf`](http://www.postgresql.org/docs/9.2/interactive/client-authentication.html)
+   allows connections via TCP for the user and database that you are using.
+   The simplest, and least secure, version is: `host all all 127.0.0.1/32 md5`.
 
-1. Check that your `pg_hba.conf` (usually in
-   `/var/lib/pgsql/data/pg_hba.conf`) allows connections via TCP for the
-   user `razor` to the `razor_dev` database. You need a line that starts
-   with `host` and ends with `md5` somewhere in there. For example, the
-   following will work: ```host all all 127.0.0.1/32 md5```.
-
-1. Check that `psql` can connect to the database by running ```psql -h
-   127.0.0.1 -l -U razor razor_dev```; this will print a list of all the
+1. Check that `psql` can connect to the database by running `psql -h
+   127.0.0.1 -l -U razor`; this will print a list of all the
    databases on your PostgreSQL server.
 
-1. Check that sequel is happy with your JDBC URL: ```sequel
-   'jdbc:postgresql:razor_dev?user=razor&password=secret' -c 'puts
-   DB.get{now{}}'``` will print the current time and date.
+1. Check that sequel is [happy with your database connection URL](http://sequel.jeremyevans.net/rdoc/files/doc/opening_databases_rdoc.html):
+   `sequel 'jdbc:postgresql:razor?user=razor&password=secret' -c 'puts DB.get{now{}}'`
+   will print the current time and date as understood by the database.
 
-1. Check that the above is the JDBC URL for `development.database_url` in
+1. Check that the above is the sequel URL for `development.database_url` in
    your `config.yaml` file.
