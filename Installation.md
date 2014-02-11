@@ -64,7 +64,7 @@ Run the following commands:
     cp config.yaml.sample config.yaml
     # At the very least, change development.database_url and repo_store_root
     vi config.yaml
-    rake db:migrate
+    ./bin/razor-admin -e production migrate-database
     torquebox deploy --env production
     torquebox run --bind-address 0.0.0.0
     ```
