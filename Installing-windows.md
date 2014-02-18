@@ -1,8 +1,8 @@
 # About Windows Install Support
 
-Windows support is *ALPHA* quality.  Expect this to be buggy, missing features, and generally to favour debugging over automation in error handling.  The purpose of the current release is to get real world experience with Windows installation automation, and to discover the missing features required to truly support the Windows world.
+Currently, Razor's Windows support is *ALPHA* quality.  This means it's buggy, missing features, and generally favors debugging over automation in error handling.  The purpose of the current release is to get real world experience with Windows installation automation, and to discover the missing features required to truly support the Windows world.
 
-For licensing reasons, you will need to have your own copies of Windows available: both the installer content, and of the [Windows Assessment and Deployment](http://msdn.microsoft.com/en-us/library/windows/hardware/hh825486.aspx) toolkit, containing the Windows PE environment used to automate the Windows installer.
+For licensing reasons, you will need to have your own copies of Windows available: both the installer content, and the [Windows Assessment and Deployment](http://msdn.microsoft.com/en-us/library/windows/hardware/hh825486.aspx) toolkit, containing the Windows PE environment used to automate the Windows installer.
 
 The Windows installer support has been testing with:
  * WinPE 4 amd64 built on Windows 8.0 amd64
