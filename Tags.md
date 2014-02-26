@@ -1,5 +1,5 @@
 A tag consists of a unique `name` and a `rule`. The tag matches a node if
-evaluating it against the tag's facts results in `true`.
+evaluating it against the tag's facts results in `true`. Note that tag matching is case sensitive.
 
 As an example, here is a tag rule:
 
