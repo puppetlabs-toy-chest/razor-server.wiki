@@ -27,9 +27,24 @@ Getting Windows installable is a multi-step process: licensing on Windows PE req
 
 This will take some time.  Quite some time.  It will eventually output an image matching `razor-winpe\*.wim` under the current working directory.  This is your custom WinPE image with the required components to work with the Razor server.
 
-Next, create the repository from your Windows installer.  This is done in the usual way; unfortunately, I found that my Windows DVD image triggered a bug in `libarchive` that prevented unpacking.  To fix that I cheated -- created the repo with a dummy image, then used `7zip` to unpack the Windows ISO image without going through libarchive.  This took advantage of my knowledge that this is not going to be noticed by Razor, and that is unlikely to change before that bug is addressed.
+### Create Repo
+Next, create the repository from your Windows installer.  This is done in the usual way; unfortunately, I found that my Windows DVD image triggered a bug in `libarchive` that prevented unpacking.  To fix that I created the repo with a dummy image, then used `7zip` to unpack the Windows ISO image without going through libarchive.  This took advantage of my knowledge that this is not going to be noticed by Razor, and that is unlikely to change before that bug is addressed.
 
-Copy the WIM image generated above into your newly created Windows repository, naming it `razor-winpe.wim`.  (eg: if you named your repo `win8`, this lives in `${repo_store}/win8/razer-winpe.wim`).
+To work around the incompatibility between some (but not all) Windows DVD images, and the `libarchive` code used in Razor to unpack them, perform the following steps:
+
+1. Have a normal installation of Razor ready to go, up to the point that you are ready to create the Windows repository. Make sure this is working correctly, e.g., by creating a repository with a Linux CD or DVD image.
+2. If desired, verify that your Windows DVD or CD image actually requires this effort, by trying to create a repository using it. The Razor system will emit log messages indicating that the task of unpacking the repository has been pushed into the background. If you do this, it will be necessary to delete the repository if unpacking fails. (The logs show that unpacking needs to be retried.)
+3. Assuming that it failed, substitute a working CD or DVD image for the Windows image in your repository creation. (The one you verified worked in step one.) Keep the rest of the details (name it "windows whatever", etc, etc) the same.
+4. Delete all the files inside the "windows" repository you just created. This will be under the configured ISO root, named in a similar fashion to the repository name. It should hopefully be clear which directory is which. DO NOT DELETE THE REPOSITORY DIRECTORY, JUST THE CONTENT OF THE DIRECTORY!
+5. Install the `p7zip` or `p7zip-full` package for your platform, with ISO image support.
+6. Use `7z x .../windows.iso` to unpack the Windows image into the repository you just cleared out.
+7. Test Windows.
+
+Alternately, at step five you can use any mechanism that allows you access to the content of the image. For example, you could mount the CD or DVD image using the standard mount(1) Linux command, and then use cp(1) to copy the files into the repository, or you could use another tool than 7zip to extract the content of the image.
+
+It is absolutely not required to use 7zip. This may not be the easiest tool to advise users to access, especially as I don't know what the correct package name for ISO support is on all platforms, or even if it is available. (eg: it varies, and some distributions only put it in a variant package.)
+
+**Copy the WIM image generated above into your newly created Windows repository, naming it `razor-winpe.wim`.  (eg: if you named your repo `win8`, this lives in `${repo_store}/win8/razer-winpe.wim`).**
 
 Finally, create your policies, etc, as normal.  I used a noop broker, but it doesn't matter what you bind it to -- the current installer does not do any broker stuff after the first boot.  (Known missing feature; that will be implemented in a bit.)
 
