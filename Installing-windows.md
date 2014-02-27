@@ -44,8 +44,6 @@ Alternately, at step five you can use any mechanism that allows you access to th
 
 It is absolutely not required to use 7zip. This may not be the easiest tool to advise users to access, especially as I don't know what the correct package name for ISO support is on all platforms, or even if it is available. (eg: it varies, and some distributions only put it in a variant package.)
 
-**Copy the WIM image generated above into your newly created Windows repository, naming it `razor-winpe.wim`.  (eg: if you named your repo `win8`, this lives in `${repo_store}/win8/razer-winpe.wim`).**
-
 Finally, create your policies, etc, as normal.  I used a noop broker, but it doesn't matter what you bind it to -- the current installer does not do any broker stuff after the first boot.  (Known missing feature; that will be implemented in a bit.)
 
 The last step is to configure an SMB server on the Razor server, exporting the Razor repositories.  This is necessary as the WinPE environment can't use an HTTP source for installation, and neither can the Windows 8 installer software.
