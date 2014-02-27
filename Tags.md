@@ -40,4 +40,3 @@ Operator                       |Returns                                         
   `arg1` is not found. If the fact/metadata entry `arg1` is not found and
   no second argument is given, a `RuleEvaluationError` is raised.
 
-Clearly, many more operators can and should be added.
