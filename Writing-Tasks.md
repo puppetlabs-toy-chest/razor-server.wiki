@@ -73,7 +73,7 @@ Each boot (except for the default boot) must culminate in something akin to
 `curl <%= stage_done_url %>` before the node reboots. Omitting this will
 cause the node to reboot into the same boot template over and over again.
 
-THe task must indicate to the Razor server that it has successfully
+The task must indicate to the Razor server that it has successfully
 finished its task by doing a `GET` request against
 `stage_done_url("finished")`, for example using `curl` or `wget`. This will
 mark the node as `installed` in the Razor database.
@@ -81,4 +81,4 @@ mark the node as `installed` in the Razor database.
 The way you use all these helpers is to cause your script to perform an
 HTTP GET against the generated URL; this might mean that you pass an
 argument like `ks=<%= file_url("kickstart")%>` when booting a kernel, or
-that you put `curl <%= log_url("Thinks work great") %>` in a shell script.
+that you put `curl <%= log_url("Things work great") %>` in a shell script.
