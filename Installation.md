@@ -54,15 +54,17 @@ tools:
 
 Run the following commands:
 
-    git clone https://github.com/puppetlabs/razor-server.git
-    cd razor-server
-    bundle install
-    cp config.yaml.sample config.yaml
-    # At the very least, change production.database_url and repo_store_root
-    vi config.yaml
-    ./bin/razor-admin -e production migrate-database
-    torquebox deploy --env production
-    torquebox run --bind-address 0.0.0.0
+```bash
+$ git clone https://github.com/puppetlabs/razor-server.git
+$ cd razor-server
+$ bundle install
+$ cp config.yaml.sample config.yaml
+# At the very least, change production.database_url and repo_store_root
+$ vi config.yaml
+$ ./bin/razor-admin -e production migrate-database
+$ torquebox deploy --env production
+$ torquebox run --bind-address 0.0.0.0
+```
 
 If your TorqueBox runs, but is not giving any useful answer on requests to the http://localhost:8080/api URL, for example, if you get error 404 Resource not found, stop TorqueBox. Then, redploy TorqueBox using the --env parameter and give the environment you want to use. After a restart, TorqueBox should answer as expected.
 
@@ -76,10 +78,10 @@ When you want to update the server, simply run `git pull` and touch
 
 The simplest way to install a release is using the Puppet module:
 
-<pre>
-] puppet module install puppetlabs/razor
-] puppet apply -e 'include razor'
-</pre>
+```bash
+$ puppet module install puppetlabs/razor
+$ puppet apply -e 'include razor'
+```
 
 Installing this way will not update your `config.yaml` or install the database for you.  Perform those actions normally.
 
@@ -101,16 +103,20 @@ TorqueBox and a razor-server release.
 To install [TorqueBox](http://torquebox.org/getting-started/3.0.1/), run the
 following:
 
-    curl -L -O http://torquebox.org/release/org/torquebox/torquebox-dist/3.0.1/torquebox-dist-3.0.1-bin.zip
-    unzip torquebox-dist-3.0.1-bin.zip -d $HOME
+```bash
+$ curl -L -O http://torquebox.org/release/org/torquebox/torquebox-dist/3.0.1/torquebox-dist-3.0.1-bin.zip
+$ unzip torquebox-dist-3.0.1-bin.zip -d $HOME
+```
 
 Then set a few environment variables in the user's `.bashrc`:
 
-    echo 'export TORQUEBOX_HOME=$HOME/torquebox-3.0.1' >> ~/.bashrc
-    echo 'export JBOSS_HOME=$TORQUEBOX_HOME/jboss' >> ~/.bashrc
-    echo 'export JRUBY_HOME=$TORQUEBOX_HOME/jruby' >> ~/.bashrc
-    echo 'export PATH=$JRUBY_HOME/bin:$PATH' >> ~/.bashrc
-    exec $SHELL -l
+```bash
+$ echo 'export TORQUEBOX_HOME=$HOME/torquebox-3.0.1' >> ~/.bashrc
+$ echo 'export JBOSS_HOME=$TORQUEBOX_HOME/jboss' >> ~/.bashrc
+$ echo 'export JRUBY_HOME=$TORQUEBOX_HOME/jruby' >> ~/.bashrc
+$ echo 'export PATH=$JRUBY_HOME/bin:$PATH' >> ~/.bashrc
+$ exec $SHELL -l
+```
 
 Note that TorqueBox ships with its own copy of JRuby. You can find out about other ways 
 to set up TorqueBox on the [TorqueBox site](http://torquebox.org/).
@@ -122,35 +128,45 @@ Installing the server consists of a few steps.
 1. Download the release; you can verify it using a
 [detached GPG signature](http://links.puppetlabs.com/razor-server-latest.zip.sig).
 
-    curl -L -O http://links.puppetlabs.com/razor-server-latest.zip
-    unzip razor-server-0.10.0-full.knob -d razor-server-0.10.0
-    cd razor-server-0.10.0
+```bash
+$ curl -L -O http://links.puppetlabs.com/razor-server-latest.zip
+$ unzip razor-server-0.10.0-full.knob -d razor-server-0.10.0
+$ cd razor-server-0.10.0
+```
 
 2.  Adapt the configuration, especially `database_url` and `repo_store_root`:
 
-    cp config.yaml.sample config.yaml
-    vi config.yaml
+```bash
+$ cp config.yaml.sample config.yaml
+$ vi config.yaml
+```
 
 3. Load the database schema:
 
-    jruby bin/razor-admin -e production migrate-database
+```bash
+$ jruby bin/razor-admin -e production migrate-database
+```
 
 4. Finally, deploy and start the application:
 
-    torquebox deploy --env production
-    torquebox run --bind-address=0.0.0.0
+```bash
+$ torquebox deploy --env production
+$ torquebox run --bind-address=0.0.0.0
+```
 
 The server can be stopped and started by killing `torquebox`. To do so, kill the program and (press Control-C) in the terminal where it's running and reissue the
 `torquebox run --bind-address=0.0.0.0` command or touch `$(torquebox
 env JBOSS_HOME)/deployments/razor-server-knob.yml.deployed`.
 
 ### Verify Your Installation
+
 After you've followed one of the above installation methods, you should be
 able to go to `http://localhost:8080/api` and get the API entrypoint that
 will give you a JSON document that talks about `collections` and
 `commands`.
 
 ### Install the Microkernel
+
 You also need to set up a microkernel. You can download a
 [prebuilt microkernel](http://links.puppetlabs.com/razor-microkernel-latest.tar)
 that has been built using the code in the
