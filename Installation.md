@@ -6,17 +6,17 @@
 
 This section describes how to get Razor set up and running. Once you've completed these steps, head over to [[Getting Started]] to learn how to use the Razor command line.
 
-***
+******
 
 <a id="prereqs"/>
 ## Prerequisites Setup
 
-* Install and set up a [PostgreSQL](http://www.postgresql.org/) server.
+- Install and set up a [PostgreSQL](http://www.postgresql.org/) server.
   1. Create a user in PostgreSQL.
   2. Create a database in PostgreSQL. You can name it whatever you like. For these steps, we'll refer to it as razor. 
   3. Verify that the user who will run the Razor server can connect to the razor database by running `psql -h 127.0.0.1 -l -U razor razor`. If this command prints a list of databases including `razor`, you're done. Otherwise, you'll most likely need to wrangle with the PostgreSQL access control rules in `pg_hba.conf`.
     - *NOTE*: The JDBC PostgreSQL driver (upstream) only supports TCP connections, not Unix domain sockets.
-* Install [libarchive](http://www.libarchive.org/). It's used to unpack
+- Install [libarchive](http://www.libarchive.org/). It's used to unpack
   ISO images that are imported with `create-repo`. Since we're using this
   library via [FFI](https://github.com/ffi/ffi), make sure you have the
   development version installed; on Red Hat distributions
@@ -55,15 +55,15 @@ tools:
 Run the following commands:
 
 ```bash
-$ git clone https://github.com/puppetlabs/razor-server.git
-$ cd razor-server
-$ bundle install
-$ cp config.yaml.sample config.yaml
+git clone https://github.com/puppetlabs/razor-server.git
+cd razor-server
+bundle install
+cp config.yaml.sample config.yaml
 # At the very least, change production.database_url and repo_store_root
-$ vi config.yaml
-$ ./bin/razor-admin -e production migrate-database
-$ torquebox deploy --env production
-$ torquebox run --bind-address 0.0.0.0
+vi config.yaml
+./bin/razor-admin -e production migrate-database
+torquebox deploy --env production
+torquebox run --bind-address 0.0.0.0
 ```
 
 If your TorqueBox runs, but is not giving any useful answer on requests to the http://localhost:8080/api URL, for example, if you get error 404 Resource not found, stop TorqueBox. Then, redploy TorqueBox using the --env parameter and give the environment you want to use. After a restart, TorqueBox should answer as expected.
@@ -79,8 +79,8 @@ When you want to update the server, simply run `git pull` and touch
 The simplest way to install a release is using the Puppet module:
 
 ```bash
-$ puppet module install puppetlabs/razor
-$ puppet apply -e 'include razor'
+puppet module install puppetlabs/razor
+puppet apply -e 'include razor'
 ```
 
 Installing this way will not update your `config.yaml` or install the database for you.  Perform those actions normally.
@@ -104,18 +104,18 @@ To install [TorqueBox](http://torquebox.org/getting-started/3.0.1/), run the
 following:
 
 ```bash
-$ curl -L -O http://torquebox.org/release/org/torquebox/torquebox-dist/3.0.1/torquebox-dist-3.0.1-bin.zip
-$ unzip torquebox-dist-3.0.1-bin.zip -d $HOME
+curl -L -O http://torquebox.org/release/org/torquebox/torquebox-dist/3.0.1/torquebox-dist-3.0.1-bin.zip
+unzip torquebox-dist-3.0.1-bin.zip -d $HOME
 ```
 
 Then set a few environment variables in the user's `.bashrc`:
 
 ```bash
-$ echo 'export TORQUEBOX_HOME=$HOME/torquebox-3.0.1' >> ~/.bashrc
-$ echo 'export JBOSS_HOME=$TORQUEBOX_HOME/jboss' >> ~/.bashrc
-$ echo 'export JRUBY_HOME=$TORQUEBOX_HOME/jruby' >> ~/.bashrc
-$ echo 'export PATH=$JRUBY_HOME/bin:$PATH' >> ~/.bashrc
-$ exec $SHELL -l
+echo 'export TORQUEBOX_HOME=$HOME/torquebox-3.0.1' >> ~/.bashrc
+echo 'export JBOSS_HOME=$TORQUEBOX_HOME/jboss' >> ~/.bashrc
+echo 'export JRUBY_HOME=$TORQUEBOX_HOME/jruby' >> ~/.bashrc
+echo 'export PATH=$JRUBY_HOME/bin:$PATH' >> ~/.bashrc
+exec $SHELL -l
 ```
 
 Note that TorqueBox ships with its own copy of JRuby. You can find out about other ways 
@@ -129,29 +129,29 @@ Installing the server consists of a few steps.
 [detached GPG signature](http://links.puppetlabs.com/razor-server-latest.zip.sig).
 
 ```bash
-$ curl -L -O http://links.puppetlabs.com/razor-server-latest.zip
-$ unzip razor-server-0.10.0-full.knob -d razor-server-0.10.0
-$ cd razor-server-0.10.0
+curl -L -O http://links.puppetlabs.com/razor-server-latest.zip
+unzip razor-server-0.10.0-full.knob -d razor-server-0.10.0
+cd razor-server-0.10.0
 ```
 
 2.  Adapt the configuration, especially `database_url` and `repo_store_root`:
 
 ```bash
-$ cp config.yaml.sample config.yaml
-$ vi config.yaml
+cp config.yaml.sample config.yaml
+vi config.yaml
 ```
 
 3. Load the database schema:
 
 ```bash
-$ jruby bin/razor-admin -e production migrate-database
+jruby bin/razor-admin -e production migrate-database
 ```
 
 4. Finally, deploy and start the application:
 
 ```bash
-$ torquebox deploy --env production
-$ torquebox run --bind-address=0.0.0.0
+torquebox deploy --env production
+torquebox run --bind-address=0.0.0.0
 ```
 
 The server can be stopped and started by killing `torquebox`. To do so, kill the program and (press Control-C) in the terminal where it's running and reissue the
@@ -277,13 +277,13 @@ setup.
    allows connections via TCP for the user and database that you are using.
    The simplest, and least secure, version is: `host all all 127.0.0.1/32 md5`.
 
-1. Check that `psql` can connect to the database by running `psql -h
+2. Check that `psql` can connect to the database by running `psql -h
    127.0.0.1 -l -U razor`; this will print a list of all the
    databases on your PostgreSQL server.
 
-1. Check that sequel is [happy with your database connection URL](http://sequel.jeremyevans.net/rdoc/files/doc/opening_databases_rdoc.html):
+3. Check that sequel is [happy with your database connection URL](http://sequel.jeremyevans.net/rdoc/files/doc/opening_databases_rdoc.html):
    `sequel 'jdbc:postgresql:razor?user=razor&password=secret' -c 'puts DB.get{now{}}'`
    will print the current time and date as understood by the database.
 
-1. Check that the above is the sequel URL for `development.database_url` in
+4. Check that the above is the sequel URL for `development.database_url` in
    your `config.yaml` file.
