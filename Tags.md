@@ -20,8 +20,8 @@ The expression language currently supports the following operators:
 
 Operator                       |Returns                                          |Aliases
 -------------------------------|-------------------------------------------------|-------
-`["=", arg1, arg2]`            |true if `arg1` and `arg2` are equal |`"eq"`
-`["!=", arg1, arg2]`            |true if `arg1` and `arg2` are not equal |`"neq"`
+`["=", arg1, arg2]`            |true if `arg1` and `arg2` are equal (case-sensitive) |`"eq"`
+`["!=", arg1, arg2]`            |true if `arg1` and `arg2` are not equal (case-sensitive) |`"neq"`
 `["and", arg1, ..., argn]`     |true if all arguments are true|
 `["or", arg1, ..., argn]`      |true if any argument is true|
 `["not", arg]`                 |logical negation of `arg`, where any value other than `false` and `nil` is considered true|
