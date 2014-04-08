@@ -22,6 +22,22 @@ This section describes how to get Razor set up and running. Once you've complete
   development version installed; on Red Hat distributions
   (i.e., RHEL/Fedora), you need to install the libarchive-devel package.
 
+The following is an example Puppet manifests installing Postgres using [puppetlabs-postgresql module](https://github.com/puppetlabs/puppetlabs-postgresql):
+
+```puppet
+class { 'postgresql::globals':
+  manage_package_repo => true,
+  version             => '9.2',
+}->
+
+class { 'postgresql::server': }
+
+postgresql::server::db { 'razor':
+  user     => 'razor',
+  password => postgresql_password('razor', 'mypass'),
+}
+```
+
 <a id="server"/>
 ## Server Setup
 
