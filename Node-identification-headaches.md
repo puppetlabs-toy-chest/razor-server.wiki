@@ -1,0 +1,1 @@
+There are quite a few ways in which it is possible to confuse Razor about the identity of a node; the biggest misidentification issue is when Razor thinks an existing node is new and might then proceed to install that node, obliterating anything that was on the node already.
