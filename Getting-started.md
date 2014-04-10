@@ -83,8 +83,7 @@ store the policy in a JSON file, something like `policy.json`:
       "enabled": true,
       "hostname": "host${id}.example.com",
       "root_password": "secret",
-      "max_count": "20",
-      "rule_number": "100",
+      "max_count": 20,
       "tags": [{ "name": "small", "rule": ["<=", ["num", ["fact", "processorcount"]], 2]}]
     }
 
