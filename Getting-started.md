@@ -68,6 +68,10 @@ responsible for handing a node off to a config management system, usually
 
     razor create-broker --name=noop --broker-type=noop
 
+In order to pass configuration to the broker you need to supply the `configuration` option,
+which can be done through the `--configuration` command line option.  You must pass a JSON
+object, containing the key/value pairs to be passed through to the broker type.
+
 *Create Policy*
 
 After a broker is set up, you can create a policy. Policies tie all the other bits
