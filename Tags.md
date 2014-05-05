@@ -34,6 +34,8 @@ Operator                       |Returns                                         
 `["<", arg1, arg2]`            |true if `arg1` is strictly less than `arg2`    |`"lt"`
 `[">=", arg1, arg2]`           |true if `arg1` is greater than or equal to `arg2`|`"gte"`
 `["<=", arg1, arg2]`           |true if `arg1` is less than or equal to `arg2`   |`"lte"`
+`["lower", arg1]`           |the result (a string) of converting the string in `arg1` to lower case  |
+`["upper", arg1]`           |the result (a string) of converting the string in `arg1` to upper case  |
 
 **Note** that the `fact` and `metadata` operators take an optional second
   argument. If `arg2` is passed, it is returned if the fact/metadata entry
