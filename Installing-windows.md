@@ -34,7 +34,7 @@ To work around the incompatibility between some (but not all) Windows DVD images
 
 1. Have a normal installation of Razor ready to go, up to the point that you are ready to create the Windows repository. Make sure this is working correctly, e.g., by creating a repository with a Linux CD or DVD image.
 2. If desired, verify that your Windows DVD or CD image actually requires this effort, by trying to create a repository using it. The Razor system will emit log messages indicating that the task of unpacking the repository has been pushed into the background. If you do this, it will be necessary to delete the repository if unpacking fails. (The logs show that unpacking needs to be retried.)
-3. Assuming that it failed, substitute a working CD or DVD image for the Windows image in your repository creation. (The one you verified worked in step one.) Keep the rest of the details (name it "windows whatever", etc, etc) the same.
+3. Assuming that it failed, substitute a working CD or DVD image, such as a linux CD or DVD, for the Windows image in your repository creation. (The one you verified worked in step one.) Keep the rest of the details (name it "windows whatever", etc, etc) the same.
 4. Delete all the files inside the "windows" repository you just created. This will be under the configured ISO root, named in a similar fashion to the repository name. It should hopefully be clear which directory is which. DO NOT DELETE THE REPOSITORY DIRECTORY, JUST THE CONTENT OF THE DIRECTORY!
 5. Install the `p7zip` or `p7zip-full` package for your platform, with ISO image support.
 6. Use `7z x .../windows.iso` to unpack the Windows image into the repository you just cleared out.
@@ -44,21 +44,35 @@ Alternately, at step five you can use any mechanism that allows you access to th
 
 It is absolutely not required to use 7zip. This may not be the easiest tool to advise users to access, especially as I don't know what the correct package name for ISO support is on all platforms, or even if it is available. (eg: it varies, and some distributions only put it in a variant package.)
 
-Finally, create your policies, etc, as normal.  I used a noop broker, but it doesn't matter what you bind it to -- the current installer does not do any broker stuff after the first boot.  (Known missing feature; that will be implemented in a bit.)
+Finally, copy the WinPE Wim you created early to the root of your repo (by default /var/lib/razor/repo-store/<repo name>) and rename it to razor-winpe.wim
 
-The last step is to configure an SMB server on the Razor server, exporting the Razor repositories.  This is necessary as the WinPE environment can't use an HTTP source for installation, and neither can the Windows 8 installer software.
+### Create SMB Share
+
+Next, configure a SMB server on the Razor server, exporting the Razor repositories.  This is necessary as the WinPE environment can't use an HTTP source for installation, and neither can the Windows 8 installer software.
 
 This is a fairly simple share: allow anonymous access, call it `razor`, and point it to your repo store root.  (eg: the one from your config.yaml file.)  Mine looks like this:
 
 <pre>
 [razor]
   comment   = Windows Installers
-  # this is, by default, under /var/lib/razor-server
-  path      = /home/daniel/razor-repo-store
+  # this is, by default, under /var/lib/razor/repo-store/
+  path      = /var/lib/razor/repo-store/
   guest ok  = yes
   writable  = no
   browsable = yes
 </pre>
+
+You may also have to set your smb server to "share" level security
+
+<pre>
+[global]
+  security = share
+</pre>
+
+### Create razor policies
+
+Finally, create your policies, etc, as normal.  I used a noop broker, but it doesn't matter what you bind it to -- the current installer does not do any broker stuff after the first boot.  (Known missing feature; that will be implemented in a bit.)
+
 
 # Using Windows installation
 
