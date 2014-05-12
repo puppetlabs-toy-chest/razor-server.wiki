@@ -14,7 +14,7 @@ The Windows installer support has been testing with:
 WinPE 5, shipped with Windows 8.1 and the latest ADK, is not yet supported by wimboot.  [As of 2013-11-15 this problem is understood by the upstream developers](http://lists.ipxe.org/pipermail/ipxe-devel/2013-November/002936.html) and a fix should shortly be available.  Once that is released upstream we will upgrade our installer to support it.
 
 # Getting Started
-Right now it is necessary that your DHCP server and your Razor server be on the same IP address, or that you forward HTTP on port 8080 from the DHCP server to the Razor server.  
+Right now it is assumed that your DHCP server and your Razor server are on the same IP address, or that you forward HTTP on port 8080 from the DHCP server to the Razor server. If your DHCP server and Razor server are not on the same IP Address, you must hard code the IP Address or FQDN in the razor-client.ps1 file, before building your WinPE image.
 
 # Setting up for Windows installation
 
