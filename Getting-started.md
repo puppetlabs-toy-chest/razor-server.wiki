@@ -154,7 +154,8 @@ It is possible to navigate further into related objects, for example,
     | 2013-11-21T16:50:16+01:00 | unbind |             |          |             | info     | centos6 |        |
     +---------------------------+--------+-------------+----------+-------------+----------+---------+--------+
 
-*Note: Output display for this particular query may not display properly due to [this issue](https://tickets.puppetlabs.com/browse/RAZOR-271), but will be fixed in a forthcoming release.*
+*Note: Output display for this particular query may not display properly due to [this issue](https://tickets.puppetlabs.com/browse/RAZOR-271),
+but will be fixed in a forthcoming release. As a workaround, use `razor --full nodes node42 log`.*
 
 <a id="browsing"/>
 ## Browsing Other Objects
