@@ -16,10 +16,15 @@ example, setting `task_path` to
 `/usr/local/razor/tasks:/home/me/task:tasks` will make
 Razor search these three directories in that order for tasks.
 
+## Task folder
+
+Each task is encapsulated inside a folder called `NAME.task` where NAME 
+is the task name. Inside this folder exist the metadata file and the templates.
+
 ## Task metadata
 
-The following metadata entries can be in a task's YAML file, which
-must be called `NAME.yaml` where `NAME` is the task name.
+The following metadata entries can be in a task's YAML file, which must 
+be called `metadata.yaml` and reside in folder `NAME.task`.
 
     ---
     description: HUMAN READABLE DESCRIPTION
@@ -44,13 +49,13 @@ this task boots: in the example, a node will first boot using
 ## Writing templates
 
 Templates are ERB templates and are searched in all the directories given
-in the `task_path` configuration setting, in the subdirectories
-`name/os_version`, `name`, and finally `common` (in this order) If the
-task has a base task, the base tasks template directories
-are searched just before the `common` directory.
+in the `task_path` configuration setting, in the directories
+`name.task` and `common` (in this order). If the
+task has a base task, the base task's template directory
+is searched just before the `common` directory.
 
 Templates can use the following helpers to generate URL's that point back
-to the server; all of them respond to a `GET` request, even the ones that
+to the server. All of them respond to a `GET` request, even the ones that
 make changes on the server:
 
 * `file_url(TEMPLATE)`: the URL that will retrieve `TEMPLATE.erb` (after
@@ -82,3 +87,42 @@ The way you use all these helpers is to cause your script to perform an
 HTTP GET against the generated URL; this might mean that you pass an
 argument like `ks=<%= file_url("kickstart")%>` when booting a kernel, or
 that you put `curl <%= log_url("Things work great") %>` in a shell script.
+
+# Migration to 0.15.0
+In order to improve the layout of tasks in Razor, version 0.15.0+ will follow a new standard for task and template layout. Stock tasks included with Razor have already been migrated. If you wrote a custom task prior to this release, the steps below will help you migrate that task to the new version.
+
+- Templates folder is no longer following naming convention of "{name}/{os_version}"
+- YAML metadata file has changed its naming convention
+
+Steps to migrate:
+
+1. Rename template folder "tasks/{name}" to "tasks/{name}.task". If the task did not require a template folder, then folder "tasks/{name}.task" needs to be created.
+2. Move any existing templates from "tasks/{name}.task/{os_version}" to parent folder "tasks/{name}.task"
+3. Remove "tasks/{name}.task/{os_version}" -- which should be empty now -- if it exists.
+3. Move/rename "tasks/{name}.YAML" to "tasks/{name}.task/metadata.YAML"
+If you have any trouble migrating an existing task, please feel free to [get in touch](https://github.com/puppetlabs/razor-server#getting-in-touch) on the mailing list or IRC.
+
+## Why was this change made?
+This change was made for three reasons: To improve the intuitiveness of the search path (described below); to encapsulate tasks as one folder that follows a standard naming convention; and to standardize the metadata file's name.
+
+Previously, tasks were spread over a top level file and a matching directory hierarchy. Individual versions inside that lead to a deeply nested tree of templates. Creating a modified copy of a task could be very challenging. Now, tasks live entirely inside a single "%{name}.task" directory, and without deep nesting. This makes them easier to copy, rename, and move.
+
+Prior to the change, searching for templates used implicit search paths. It would use this search order:
+
+1. "tasks/{name}/{os_version}"
+2. "tasks/{name}"
+3. "tasks/{base_task}/{os_version}" (if inheritance was used)
+4. "tasks/{base_task}" (if inheritance was used)
+  * [Any other base tasks are searched here recursively]
+5. "tasks/common"
+
+This was cumbersome and led to some counterintuitive results. For example, let's say you have a task "windows-2008" with os_version "2008-R2". This task might derive from base task "windows" which has os_version "2012-R2-SP1". If you were to search for templates for "windows-2008", the path would include "tasks/windows/2012-R2-SP1" (base's name and base's os_version) and not "tasks/windows/2008-R2" (base's name and derived task's os_version).
+
+The new search path uses this simplified search order:
+
+1. "tasks/{name}.task"
+2. "tasks/{base_task}.task"
+  * [Any other base tasks are searched here recursively]
+3. "tasks/common"
+
+The example above would not have the confusion over the os_version directory using this new search path.
