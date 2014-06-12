@@ -146,8 +146,8 @@ Installing the server consists of a few steps.
 
 ```bash
 curl -L -O http://links.puppetlabs.com/razor-server-latest.zip
-unzip razor-server-latest.zip -d razor-server-0.15.0
-cd razor-server-0.15.0
+unzip razor-server-latest.zip -d razor-server
+cd razor-server
 ```
 
 2.  Adapt the configuration, especially `database_url` and `repo_store_root`:
