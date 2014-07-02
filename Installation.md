@@ -1,7 +1,7 @@
 * [Prerequisites Setup](#prerequisites-setup)
 * [Razor Server Setup](#razor-server-setup)
 * [PXE Setup](#pxe-setup)
-* [Client Setup](#razor-client-setup)
+* [Razor Client Setup](#razor-client-setup)
 * [Troubleshoot Database Connection Problems](#troubleshooting-database-connection-problems)
 
 This section describes how to get Razor set up and running. Once you've completed these steps, head over to [[Getting Started]] to learn how to use the Razor command line.
@@ -231,8 +231,10 @@ To simply try out Razor, virtual machines are perfect. If you're using
 
 ## Razor Client Setup
 
-Simply install the client with `gem install razor-client`. Run the following to get
-a list of all the collections and commands the server knows about.
+The Razor client is a command line utility that executes commands against the
+Razor server. To install the client, issue: `gem install razor-client`. Run 
+the following to get a list of all the collections and commands the server 
+knows about.
 
     razor -u http://razor:8080/api --help
 
