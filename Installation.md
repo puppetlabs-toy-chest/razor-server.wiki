@@ -43,10 +43,11 @@ postgresql::server::db { 'razor':
 
 There are two ways you can set up your server:
 
-* [From source](#server-install-from-source): The
-  right approach when you want help with the development of Razor, or want
-  to follow its development closely.
-* [From a release](#server-install-from-release): The easiest way to get a Razor server going.
+* [From a release (recommended)](#server-install-from-release): The easiest 
+  way to get a Razor server going.
+* [From source (development)](#server-install-from-source): The right 
+  approach when you want to help with the development of Razor, or want to 
+  follow its development closely.
 
 In both methods, you'll have to modify `config.yaml`. The two important
 configuration settings in `config.yaml`:
@@ -55,37 +56,6 @@ configuration settings in `config.yaml`:
 * The `repo_store_root`. This should point to a directory where the Razor
   server can store OS repos, and should therefore have a good amount of
   available space.
-
-<a id="server-install-from-source"/>
-### Installation From Source
-
-Besides the prerequisites [above](#prereqs), you also need to install these additional
-tools:
-
-* [jRuby 1.7.8](http://jruby.org/): we recommend using 
-  [rbenv](https://github.com/sstephenson/rbenv) to install and manage different Ruby versions on your machine.
-* [Bundler](http://bundler.io/): run `gem install bundler`.
-* [Git](http://git-scm.com/): we are going to run the server from
-  source.
-
-Run the following commands:
-
-```bash
-git clone https://github.com/puppetlabs/razor-server.git
-cd razor-server
-bundle install
-cp config.yaml.sample config.yaml
-# At the very least, change production.database_url and repo_store_root
-vi config.yaml
-./bin/razor-admin -e production migrate-database
-torquebox deploy --env production
-torquebox run --bind-address 0.0.0.0
-```
-
-If your TorqueBox runs, but is not giving any useful answer on requests to the http://localhost:8080/api URL, for example, if you get error 404 Resource not found, stop TorqueBox. Then, redploy TorqueBox using the --env parameter and give the environment you want to use. After a restart, TorqueBox should answer as expected.
-
-When you want to update the server, simply run `git pull` and touch
-`$(torquebox env JBOSS_HOME)/deployments/razor-server-knob.yml.deployed`.
 
 <a id="server-install-from-release"/>
 ### Installation From a Release
@@ -99,7 +69,8 @@ puppet module install puppetlabs/razor
 puppet apply -e 'include razor'
 ```
 
-Installing this way will not update your `config.yaml` or install the database for you.  Perform those actions normally.
+*Note:* Installing this way will not update your `config.yaml` or install the database for you.
+Those actions must be performed separately.
 
 #### Install Manually
 
@@ -114,7 +85,7 @@ modules for other distributions, please share.
 Besides the prerequisites [above](#prereqs), you'll need to install
 TorqueBox and a razor-server release.
 
-#### Install TorqueBox
+##### Install TorqueBox
 
 To install [TorqueBox](http://torquebox.org/getting-started/3.0.1/), run the
 following:
@@ -137,38 +108,38 @@ exec $SHELL -l
 Note that TorqueBox ships with its own copy of JRuby. You can find out about other ways 
 to set up TorqueBox on the [TorqueBox site](http://torquebox.org/).
 
-#### Install the Razor Server Release
+##### Install the Razor Server Release
 
 Installing the server consists of a few steps. 
 
 1. Download the release; you can verify it using a
 [detached GPG signature](http://links.puppetlabs.com/razor-server-latest.zip.sig).
 
-```bash
+ ```bash
 curl -L -O http://links.puppetlabs.com/razor-server-latest.zip
 unzip razor-server-latest.zip -d razor-server
 cd razor-server
-```
-
+ ```
+  
 2.  Adapt the configuration, especially `database_url` and `repo_store_root`:
 
-```bash
+ ```bash
 cp config.yaml.sample config.yaml
 vi config.yaml
-```
+ ```
 
 3. Load the database schema:
 
-```bash
+ ```bash
 jruby bin/razor-admin -e production migrate-database
-```
+ ```
 
 4. Finally, deploy and start the application:
 
-```bash
+ ```bash
 torquebox deploy --env production
 torquebox run --bind-address=0.0.0.0
-```
+ ```
 
 The server can be stopped and started by killing `torquebox`. To do so, kill the program and (press Control-C) in the terminal where it's running and reissue the
 `torquebox run --bind-address=0.0.0.0` command or touch `$(torquebox
@@ -278,6 +249,44 @@ comfortable for the client.
 
 The source for the client lives in a
 [separate repo](https://github.com/puppetlabs/razor-client).
+
+## Developer Setup
+
+If you plan on developing for Razor, use the following from-source method,
+which will allow you to use a development environment to view code changes.
+
+<a id="server-install-from-source"/>
+### Installation From Source
+
+Besides the prerequisites [above](#prereqs), you also need to install these additional
+tools:
+
+* [jRuby 1.7.8](http://jruby.org/): we recommend using 
+  [rbenv](https://github.com/sstephenson/rbenv) to install and manage different Ruby versions on your machine.
+* [Bundler](http://bundler.io/): run `gem install bundler`.
+* [Git](http://git-scm.com/): we are going to run the server from
+  source.
+
+Run the following commands:
+
+```bash
+git clone https://github.com/puppetlabs/razor-server.git
+cd razor-server
+bundle install
+cp config.yaml.sample config.yaml
+vi config.yaml
+# At the very least, change production.database_url and repo_store_root
+```
+```bash
+./bin/razor-admin -e production migrate-database
+torquebox deploy --env production
+torquebox run --bind-address 0.0.0.0
+```
+
+If your TorqueBox runs, but is not giving any useful answer on requests to the http://localhost:8080/api URL, for example, if you get error 404 Resource not found, stop TorqueBox. Then, redploy TorqueBox using the --env parameter and give the environment you want to use. After a restart, TorqueBox should answer as expected.
+
+When you want to update the server, simply run `git pull` and touch
+`$(torquebox env JBOSS_HOME)/deployments/razor-server-knob.yml.deployed`.
 
 <a id="db-trouble"/>
 ## Troubleshooting Database Connection Problems
