@@ -1,7 +1,7 @@
 * [Prerequisites Setup](#prerequisites-setup)
 * [Razor Server Setup](#razor-server-setup)
-* [PXE Setup](#pxe-setup)
 * [Razor Client Setup](#razor-client-setup)
+* [PXE Setup](#pxe-setup)
 * [Troubleshoot Database Connection Problems](#troubleshooting-database-connection-problems)
 
 This section describes how to get Razor set up and running. Once you've completed these steps, head over to [[Getting Started]] to learn how to use the Razor command line.
@@ -162,6 +162,26 @@ simply extract it into your repo_store_root directory. Doing so will create a
 subdirectory called microkernel with its contents.
 
 
+
+## Razor Client Setup
+
+The Razor client is a command line utility that executes commands against the
+Razor server. To install the client, issue: `gem install razor-client`. Run 
+the following to get a list of all the collections and commands the server 
+knows about.
+
+    razor -u http://razor:8080/api --help
+
+Make sure that the hostname in the URL above is correct and points to where
+your Razor server is running.
+
+The client can be run under MRI Ruby; any 1.9.3 compatible Ruby should
+work. Since `jruby` is quite slow to start up, MRI actually is much more
+comfortable for the client.
+
+The source for the client lives in a
+[separate repo](https://github.com/puppetlabs/razor-client).
+
 ## PXE Setup
 
 You must also set your machines to PXE boot. Without PXE booting, Razor has no way to interact with a system. This is OK if the node has already been enrolled with Razor and is installed, but it will prevent any changes on the server (for example, an attempt to reinstall the system) from having any effect on the node. Razor relies on "seeing" when a machine boots and starts all its interactions with a node during a node's boot.
@@ -228,25 +248,6 @@ Copy `undionly.kpxe` and `bootstrap.ipxe` to `/var/lib/tftpboot`.
 To simply try out Razor, virtual machines are perfect. If you're using
 [libvirt](http://libvirt.org/), have a look at
 [[Running machines in libvirt]].
-
-## Razor Client Setup
-
-The Razor client is a command line utility that executes commands against the
-Razor server. To install the client, issue: `gem install razor-client`. Run 
-the following to get a list of all the collections and commands the server 
-knows about.
-
-    razor -u http://razor:8080/api --help
-
-Make sure that the hostname in the URL above is correct and points to where
-your Razor server is running.
-
-The client can be run under MRI Ruby; any 1.9.3 compatible Ruby should
-work. Since `jruby` is quite slow to start up, MRI actually is much more
-comfortable for the client.
-
-The source for the client lives in a
-[separate repo](https://github.com/puppetlabs/razor-client).
 
 ## Developer's Setup
 
