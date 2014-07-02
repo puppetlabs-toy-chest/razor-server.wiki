@@ -1,14 +1,13 @@
-* [Prerequisites Setup](#prereqs)
-* [Razor Server Setup](#server)
-* [PXE Setup](#pxe)
-* [Client Setup](#client)
-* [Troubleshoot Database Connection Problems](#db-trouble)
+* [Prerequisites Setup](#prerequisites-setup)
+* [Razor Server Setup](#server-setup)
+* [PXE Setup](#pxe-setup)
+* [Client Setup](#client-setup)
+* [Troubleshoot Database Connection Problems](#troubleshooting-database-connection-problems)
 
 This section describes how to get Razor set up and running. Once you've completed these steps, head over to [[Getting Started]] to learn how to use the Razor command line.
 
 ******
 
-<a id="prereqs"/>
 ## Prerequisites Setup
 
 - Install and set up a [PostgreSQL](http://www.postgresql.org/) server.
@@ -38,14 +37,13 @@ postgresql::server::db { 'razor':
 }
 ```
 
-<a id="server"/>
 ## Server Setup
 
 There are two ways you can set up your server:
 
-* [From a release (recommended)](#server-install-from-release): The easiest 
+* [From a release (recommended)](#installation-from-a-release): The easiest 
   way to get a Razor server going.
-* [From source (development)](#server-install-from-source): The right 
+* [From source (development)](#installation-from-source): The right 
   approach when you want to help with the development of Razor, or want to 
   follow its development closely.
 
@@ -57,7 +55,6 @@ configuration settings in `config.yaml`:
   server can store OS repos, and should therefore have a good amount of
   available space.
 
-<a id="server-install-from-release"/>
 ### Installation From a Release
 
 #### Install Using the Puppet Module
@@ -82,7 +79,7 @@ These instructions have been tested on a CentOS 6.4 machine - let us know
 if you use them successfully on other distributions. If you write puppet
 modules for other distributions, please share.
 
-Besides the prerequisites [above](#prereqs), you'll need to install
+Besides the prerequisites [above](#prerequisites-setup), you'll need to install
 TorqueBox and a razor-server release.
 
 ##### Install TorqueBox
@@ -164,7 +161,7 @@ be added using the API. If you downloaded the prebuilt microkernel above,
 simply extract it into your repo_store_root directory. Doing so will create a
 subdirectory called microkernel with its contents.
 
-<a id="pxe"/>
+
 ## PXE Setup
 
 You must also set your machines to PXE boot. Without PXE booting, Razor has no way to interact with a system. This is OK if the node has already been enrolled with Razor and is installed, but it will prevent any changes on the server (for example, an attempt to reinstall the system) from having any effect on the node. Razor relies on "seeing" when a machine boots and starts all its interactions with a node during a node's boot.
@@ -232,7 +229,6 @@ To simply try out Razor, virtual machines are perfect. If you're using
 [libvirt](http://libvirt.org/), have a look at
 [[Running machines in libvirt]].
 
-<a id="client"/>
 ## Client Setup
 
 Simply install the client with `gem install razor-client`. Run the following to get
@@ -255,10 +251,9 @@ The source for the client lives in a
 If you plan on developing for Razor, use the following from-source method,
 which will allow you to use a development environment to view code changes.
 
-<a id="server-install-from-source"/>
 ### Installation From Source
 
-Besides the prerequisites [above](#prereqs), you also need to install these additional
+Besides the prerequisites [above](#prerequisites-setup), you also need to install these additional
 tools:
 
 * [jRuby 1.7.8](http://jruby.org/): we recommend using 
@@ -288,7 +283,6 @@ If your TorqueBox runs, but is not giving any useful answer on requests to the h
 When you want to update the server, simply run `git pull` and touch
 `$(torquebox env JBOSS_HOME)/deployments/razor-server-knob.yml.deployed`.
 
-<a id="db-trouble"/>
 ## Troubleshooting Database Connection Problems
 
 The one thing about PostgreSQL that can be infuriating is getting a
