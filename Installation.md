@@ -1,7 +1,7 @@
 * [Prerequisites Setup](#prerequisites-setup)
-* [Razor Server Setup](#server-setup)
+* [Razor Server Setup](#razor-server-setup)
 * [PXE Setup](#pxe-setup)
-* [Client Setup](#client-setup)
+* [Client Setup](#razor-client-setup)
 * [Troubleshoot Database Connection Problems](#troubleshooting-database-connection-problems)
 
 This section describes how to get Razor set up and running. Once you've completed these steps, head over to [[Getting Started]] to learn how to use the Razor command line.
@@ -37,7 +37,7 @@ postgresql::server::db { 'razor':
 }
 ```
 
-## Server Setup
+## Razor Server Setup
 
 There are two ways you can set up your server:
 
@@ -229,7 +229,7 @@ To simply try out Razor, virtual machines are perfect. If you're using
 [libvirt](http://libvirt.org/), have a look at
 [[Running machines in libvirt]].
 
-## Client Setup
+## Razor Client Setup
 
 Simply install the client with `gem install razor-client`. Run the following to get
 a list of all the collections and commands the server knows about.
@@ -246,7 +246,7 @@ comfortable for the client.
 The source for the client lives in a
 [separate repo](https://github.com/puppetlabs/razor-client).
 
-## Developer Setup
+## Developer's Setup
 
 If you plan on developing for Razor, use the following from-source method,
 which will allow you to use a development environment to view code changes.
