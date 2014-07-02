@@ -280,7 +280,7 @@ torquebox deploy --env production
 torquebox run --bind-address 0.0.0.0
 ```
 
-If your TorqueBox runs, but is not giving any useful answer on requests to the http://localhost:8080/api URL, for example, if you get error 404 Resource not found, stop TorqueBox. Then, redploy TorqueBox using the --env parameter and give the environment you want to use. After a restart, TorqueBox should answer as expected.
+If your TorqueBox runs, but is not giving any useful answer on requests to the http://localhost:8080/api URL, for example, if you get error 404 Resource not found, stop TorqueBox. Then, redeploy TorqueBox using the --env parameter and give the environment you want to use. After a restart, TorqueBox should answer as expected.
 
 When you want to update the server, simply run `git pull` and touch
 `$(torquebox env JBOSS_HOME)/deployments/razor-server-knob.yml.deployed`.
