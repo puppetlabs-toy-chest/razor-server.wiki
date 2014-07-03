@@ -40,7 +40,7 @@ and [[install it|Installation]].
 * [[Installation]]: Get a Razor environment up and running
 * [[Getting Started]]: Create basic objects, load a repo, and declare a broker to get started with Razor
 * [[Common Problems and Solutions]]: Discover solutions to some of the more common issues
-* [[Installing Windows]]: Set up Razor to automated Windows installation
+* [[Installing Windows]]: Set up Razor to automate Windows installation
 * [[IPMI Support]]: Configure and use the preview IPMI support
 * [[Writing Tasks]]: Control how nodes get installed
 * [[Writing Broker Types]]: Get management involved
