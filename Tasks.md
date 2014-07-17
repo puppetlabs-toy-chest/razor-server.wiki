@@ -1,18 +1,23 @@
 Tasks control the actions that Razor performs on a node, most commonly the
 installation of an operating system. A task consists of a metadata file,
 and a number of ERB templates. Currently, the metadata file is a YAML file
-with the following syntax:
+with the name `metadata.yaml` in a `${name}.task` folder in the `tasks`
+folder. Here is a sample of that file's syntax, located at e.g. 
+`tasks/some_task.task/metadata.yaml`:
 
-    name: some_os
     os_version: 42
     description: Some OS version 42
+    base: some_other_task
     boot_sequence:
       1: boot_install
       2: boot_again
       default: boot_local
 
-The `name`, `os_version`, and `description` fields should be self
-explanatory. The `boot_sequence` governs how Razor should respond to
+This task is called `some_task` since the folder name is `some_task.task`.
+The `os_version` and `description` fields should be self
+explanatory. The `base` field indicates this task is derived from
+a different task, which affects how templates are found (below).
+The `boot_sequence` governs how Razor should respond to
 repeated boot requests of a node. In the above example, on the first boot
 request after a policy using this task has been bound to the node, the
 server will respond with the `boot_install.erb` template, on the second
@@ -20,8 +25,8 @@ boot request with the `boot_again.erb` template, and on all following
 requests with the `boot_local.erb` template.
 
 Templates are looked for in the following directories, in this order:
- 1. `$name/$os_version`
- 2. `$name`
+ 1. `$name.task`
+ 2. `$base.task` (if the task is derived from another)
  3. `common`
 
 These directories are taken relative to the `task_path` configuration
