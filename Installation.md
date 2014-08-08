@@ -59,7 +59,7 @@ configuration settings in `config.yaml`:
 
 #### Install Using the Puppet Module
 
-The simplest way to install a release is using the Puppet module:
+The simplest way to install a release is using the [Puppet module](https://forge.puppetlabs.com/puppetlabs/razor):
 
 ```bash
 puppet module install puppetlabs/razor
