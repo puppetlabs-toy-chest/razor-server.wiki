@@ -132,6 +132,8 @@ vi config.yaml
  ```bash
 jruby bin/razor-admin -e production migrate-database
  ```
+ Note: If you encounter an error with this command (mentioning `fast_gettext`), 
+try running it from the `razor-server` folder.
 
 4. Finally, deploy and start the application:
 
@@ -140,7 +142,8 @@ torquebox deploy --env production
 torquebox run --bind-address=0.0.0.0
  ```
 
-The server can be stopped and started by killing `torquebox`. To do so, kill the program and (press Control-C) in the terminal where it's running and reissue the
+The server can be stopped and started by killing `torquebox`. 
+To do so, kill the program and (press Control-C) in the terminal where it's running and reissue the
 `torquebox run --bind-address=0.0.0.0` command or touch `$(torquebox
 env JBOSS_HOME)/deployments/razor-server-knob.yml.deployed`.
 
