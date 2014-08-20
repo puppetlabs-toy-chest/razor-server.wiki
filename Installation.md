@@ -14,7 +14,7 @@ This section describes how to get Razor set up and running. Once you've complete
 
 - Install and set up a [PostgreSQL](http://www.postgresql.org/) server.
   1. Create a user in PostgreSQL.
-  2. Create a database in PostgreSQL. You can name it whatever you like. For these steps, we'll refer to it as razor. 
+  2. Create a database in PostgreSQL. You can name it whatever you like. For these steps, we'll refer to it as razor.
   3. Verify that the user who will run the Razor server can connect to the razor database by running `psql -h 127.0.0.1 -l -U razor razor`. If this command prints a list of databases including `razor`, you're done. Otherwise, you'll most likely need to wrangle with the PostgreSQL access control rules in `pg_hba.conf`.
     - *NOTE*: The JDBC PostgreSQL driver (upstream) only supports TCP connections, not Unix domain sockets.
 - Install [libarchive](http://www.libarchive.org/). It's used to unpack
@@ -253,6 +253,25 @@ Copy `undionly.kpxe` and `bootstrap.ipxe` to `/var/lib/tftpboot`.
 To simply try out Razor, virtual machines are perfect. If you're using
 [libvirt](http://libvirt.org/), have a look at
 [[Running machines in libvirt]].
+
+### Using Razor without PXE
+
+It is also possible to use Razor without PXE at all; unfortunately, this
+requires building your own iPXE binaries with Razor's `bootstrap.ipxe`
+embedded. The ins and outs are documented on the
+[iPXE website](http://ipxe.org/docs)
+
+For example, to generate an ISO that has Razor's `bootstrap.ipxe` embedded
+do the following:
+
+    curl -o /tmp/bootstrap.ipxe http://razor:8080/api/microkernel/bootstrap
+    git clone http://git.ipxe.org/ipxe.git
+    cd ipxe/src
+    make EMBED=/tmp/bootstrap.ipxe bin/ipxe.iso
+
+You can then use the resulting ISO image to boot machines; you will still
+need DHCP so that machines have network access, but no TFTP server or any
+special setup on your DHCP server.
 
 ## Developer's Setup
 
