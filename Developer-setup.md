@@ -106,7 +106,7 @@ generally useful because you will want to run tests while you are working on
 code changes, and they need to use the current database migrations including
 any local changes you have added.
 
-    ./bin/razor-admin migration-database
+    ./bin/razor-admin migrate-database
 
 That should work since we already installed JRuby and the other support tools;
 you should see some logging output showing progress through the migrations,
