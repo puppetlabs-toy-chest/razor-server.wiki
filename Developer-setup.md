@@ -90,6 +90,7 @@ and password you will use shortly to configure Razor.
 ## Configure your development instance.
 
 * Copy the `config.yaml.sample` file to `config.yaml`
+* Edit the "repo_store_root" in the "all" section to a valid directory (or, alternately, create the directory listed).
 * Copy the "database_url" from the "production" section to the "all" section.
 * Delete the "production", "test", and "development" sections entirely.
 * Edit the "database_url" in the "all" section to connect to the database you just created.  (eg: set the name, username, password, etc, appropriately.)
