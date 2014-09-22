@@ -59,93 +59,23 @@ configuration settings in `config.yaml`:
 
 ### Installation From a Release
 
-#### Install Using the Puppet Module
+We make releases of Razor available in packages for a variety of operating
+systems. The
+[instructions](https://docs.puppetlabs.com/guides/puppetlabs_package_repositories.html)
+on using Puppet Labs' package repositories explain how to use the various
+repositories we provide. For example, for CentOS 6, you'd do the following:
 
-The simplest way to install a release is using the [Puppet module](https://forge.puppetlabs.com/puppetlabs/razor):
+    # yum install http://yum.puppetlabs.com/puppetlabs-release-el-6.noarch.rpm
+    # yum install razor-server
 
-```bash
-puppet module install puppetlabs/razor
-puppet apply -e 'include razor'
-```
+After installing the `razor-server` package, you need to edit
+`/etc/razor/config.yaml` and at least change the `database_url`
+setting. Once that is done, you can load the Razor database schema into
+your PostgreSQL database, and finally start the service:
 
-*Note:* Installing this way will not update your `config.yaml` or install the database for you.
-Those actions must be performed separately.
-
-#### Install Manually
-
-Find the latest release
-[here](http://links.puppetlabs.com/razor-server-latest.zip)
-([gpg signature](http://links.puppetlabs.com/razor-server-latest.zip.sig)).
-
-These instructions have been tested on a CentOS 6.4 machine - let us know
-if you use them successfully on other distributions. If you write puppet
-modules for other distributions, please share.
-
-Besides the prerequisites [above](#prerequisites-setup), you'll need to install
-TorqueBox and a razor-server release.
-
-##### Install TorqueBox
-
-To install [TorqueBox](http://torquebox.org/getting-started/3.0.1/), run the
-following:
-
-```bash
-curl -L -O http://torquebox.org/release/org/torquebox/torquebox-dist/3.0.1/torquebox-dist-3.0.1-bin.zip
-unzip torquebox-dist-3.0.1-bin.zip -d $HOME
-```
-
-Then set a few environment variables in the user's `.bashrc`:
-
-```bash
-echo 'export TORQUEBOX_HOME=$HOME/torquebox-3.0.1' >> ~/.bashrc
-echo 'export JBOSS_HOME=$TORQUEBOX_HOME/jboss' >> ~/.bashrc
-echo 'export JRUBY_HOME=$TORQUEBOX_HOME/jruby' >> ~/.bashrc
-echo 'export PATH=$JRUBY_HOME/bin:$PATH' >> ~/.bashrc
-exec $SHELL -l
-```
-
-Note that TorqueBox ships with its own copy of JRuby. You can find out about other ways
-to set up TorqueBox on the [TorqueBox site](http://torquebox.org/).
-
-##### Install the Razor Server Release
-
-Installing the server consists of a few steps.
-
-1. Download the release; you can verify it using a
-[detached GPG signature](http://links.puppetlabs.com/razor-server-latest.zip.sig).
-
- ```bash
-curl -L -O http://links.puppetlabs.com/razor-server-latest.zip
-unzip razor-server-latest.zip -d razor-server
-cd razor-server
- ```
-
-2.  Adapt the configuration, especially `database_url` and `repo_store_root`:
-
- ```bash
-cp config.yaml.sample config.yaml
-vi config.yaml
- ```
-
-3. Load the database schema:
-
- ```bash
-jruby bin/razor-admin -e production migrate-database
- ```
- Note: If you encounter an error with this command (mentioning `fast_gettext`),
-try running it from the `razor-server` folder.
-
-4. Finally, deploy and start the application:
-
- ```bash
-torquebox deploy --env production
-torquebox run --bind-address=0.0.0.0
- ```
-
-The server can be stopped and started by killing `torquebox`.
-To do so, kill the program and (press Control-C) in the terminal where it's running and reissue the
-`torquebox run --bind-address=0.0.0.0` command or touch `$(torquebox
-env JBOSS_HOME)/deployments/razor-server-knob.yml.deployed`.
+    # cd /opt/razor/bin
+    # PATH=/opt/razor-torquebox/jruby/bin:$PATH ./razor-admin -e production migrate-database
+    # service razor-server start
 
 ### Verify Your Installation
 
@@ -161,12 +91,10 @@ You also need to set up a microkernel. You can download a
 that has been built using the code in the
 [razor-el-mk](https://github.com/puppetlabs/razor-el-mk) and is based on
 [Fedora 19](http://get.fedoraproject.org/). The microkernel needs to be
-manually put into your repo_store_root directory and cannot
+manually put into your `repo_store_root` directory and cannot
 be added using the API. If you downloaded the prebuilt microkernel above,
-simply extract it into your repo_store_root directory. Doing so will create a
-subdirectory called microkernel with its contents.
-
-
+simply extract it into your `repo_store_root` directory. Doing so will create a
+subdirectory called `microkernel` with its contents.
 
 ## Razor Client Setup
 
@@ -283,7 +211,7 @@ which will allow you to use a development environment to view code changes.
 Besides the prerequisites [above](#prerequisites-setup), you also need to install these additional
 tools:
 
-* [jRuby 1.7.8](http://jruby.org/): we recommend using
+* [jRuby 1.7.13](http://jruby.org/): we recommend using
   [rbenv](https://github.com/sstephenson/rbenv) to install and manage different Ruby versions on your machine.
 * [Bundler](http://bundler.io/): run `gem install bundler`.
 * [Git](http://git-scm.com/): we are going to run the server from
