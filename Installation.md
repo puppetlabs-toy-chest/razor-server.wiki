@@ -17,11 +17,6 @@ This section describes how to get Razor set up and running. Once you've complete
   2. Create a database in PostgreSQL. You can name it whatever you like. For these steps, we'll refer to it as razor.
   3. Verify that the user who will run the Razor server can connect to the razor database by running `psql -h 127.0.0.1 -l -U razor razor`. If this command prints a list of databases including `razor`, you're done. Otherwise, you'll most likely need to wrangle with the PostgreSQL access control rules in `pg_hba.conf`.
     - *NOTE*: The JDBC PostgreSQL driver (upstream) only supports TCP connections, not Unix domain sockets.
-- Install [libarchive](http://www.libarchive.org/). It's used to unpack
-  ISO images that are imported with `create-repo`. Since we're using this
-  library via [FFI](https://github.com/ffi/ffi), make sure you have the
-  development version installed; on Red Hat distributions
-  (i.e., RHEL/Fedora), you need to install the libarchive-devel package.
 
 The following is an example Puppet manifests installing Postgres using [puppetlabs-postgresql module](https://github.com/puppetlabs/puppetlabs-postgresql):
 
@@ -211,6 +206,11 @@ which will allow you to use a development environment to view code changes.
 Besides the prerequisites [above](#prerequisites-setup), you also need to install these additional
 tools:
 
+* Install [libarchive](http://www.libarchive.org/). It's used to unpack
+  ISO images that are imported with `create-repo`. Since we're using this
+  library via [FFI](https://github.com/ffi/ffi), make sure you have the
+  development version installed; on Red Hat distributions
+  (i.e., RHEL/Fedora), you need to install the `libarchive-devel` package.
 * [jRuby 1.7.13](http://jruby.org/): we recommend using
   [rbenv](https://github.com/sstephenson/rbenv) to install and manage different Ruby versions on your machine.
 * [Bundler](http://bundler.io/): run `gem install bundler`.
