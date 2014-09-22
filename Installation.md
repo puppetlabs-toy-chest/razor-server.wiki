@@ -1,4 +1,4 @@
-* [Prerequisites Setup](#prerequisites-setup)
+* [Prerequisites Setup](#database-setup)
 * [Razor Server Setup](#razor-server-setup)
 * [Razor Client Setup](#razor-client-setup)
 * [PXE Setup](#pxe-setup)
@@ -10,13 +10,16 @@ This section describes how to get Razor set up and running. Once you've complete
 
 ******
 
-## Prerequisites Setup
+## Database Setup
 
-- Install and set up a [PostgreSQL](http://www.postgresql.org/) server.
-  1. Create a user in PostgreSQL.
-  2. Create a database in PostgreSQL. You can name it whatever you like. For these steps, we'll refer to it as razor.
-  3. Verify that the user who will run the Razor server can connect to the razor database by running `psql -h 127.0.0.1 -l -U razor razor`. If this command prints a list of databases including `razor`, you're done. Otherwise, you'll most likely need to wrangle with the PostgreSQL access control rules in `pg_hba.conf`.
-    - *NOTE*: The JDBC PostgreSQL driver (upstream) only supports TCP connections, not Unix domain sockets.
+Razor uses [PostgreSQL](http://www.postgresql.org/) as its database; you
+therefore need to have it installed somewhere, e.g. the machine that will
+be running your Razor server.
+
+1. Create a user in PostgreSQL.
+1. Create a database in PostgreSQL. You can name it whatever you like. For these steps, we'll refer to it as `razor`.
+1. Verify that the user who will run the Razor server can connect to the razor database by running `psql -h 127.0.0.1 -l -U razor razor`. If this command prints a list of databases including `razor`, you're done. Otherwise, you'll most likely need to wrangle with the PostgreSQL access control rules in `pg_hba.conf`.
+    - *NOTE*: The JDBC PostgreSQL driver that Razor uses only supports TCP connections, not Unix domain sockets.
 
 The following is an example Puppet manifests installing Postgres using [puppetlabs-postgresql module](https://github.com/puppetlabs/puppetlabs-postgresql):
 
