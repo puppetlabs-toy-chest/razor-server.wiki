@@ -1,4 +1,4 @@
-* [Prerequisites Setup](#database-setup)
+* [Database Setup](#database-setup)
 * [Razor Server Setup](#razor-server-setup)
 * [Razor Client Setup](#razor-client-setup)
 * [PXE Setup](#pxe-setup)
@@ -206,7 +206,7 @@ which will allow you to use a development environment to view code changes.
 
 ### Installation From Source
 
-Besides the prerequisites [above](#prerequisites-setup), you also need to install these additional
+Besides the database [above](#database-setup), you also need to install these additional
 tools:
 
 * Install [libarchive](http://www.libarchive.org/). It's used to unpack
