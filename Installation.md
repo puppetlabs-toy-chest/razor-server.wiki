@@ -43,10 +43,10 @@ postgresql::server::db { 'razor':
 
 There are two ways you can set up your server:
 
-* [From a release (recommended)](#installation-from-a-release): The easiest 
+* [From a release (recommended)](#installation-from-a-release): The easiest
   way to get a Razor server going.
-* [From source (development)](#installation-from-source): The right 
-  approach when you want to help with the development of Razor, or want to 
+* [From source (development)](#installation-from-source): The right
+  approach when you want to help with the development of Razor, or want to
   follow its development closely.
 
 In both methods, you'll have to modify `config.yaml`. The two important
@@ -104,12 +104,12 @@ echo 'export PATH=$JRUBY_HOME/bin:$PATH' >> ~/.bashrc
 exec $SHELL -l
 ```
 
-Note that TorqueBox ships with its own copy of JRuby. You can find out about other ways 
+Note that TorqueBox ships with its own copy of JRuby. You can find out about other ways
 to set up TorqueBox on the [TorqueBox site](http://torquebox.org/).
 
 ##### Install the Razor Server Release
 
-Installing the server consists of a few steps. 
+Installing the server consists of a few steps.
 
 1. Download the release; you can verify it using a
 [detached GPG signature](http://links.puppetlabs.com/razor-server-latest.zip.sig).
@@ -119,7 +119,7 @@ curl -L -O http://links.puppetlabs.com/razor-server-latest.zip
 unzip razor-server-latest.zip -d razor-server
 cd razor-server
  ```
-  
+
 2.  Adapt the configuration, especially `database_url` and `repo_store_root`:
 
  ```bash
@@ -132,7 +132,7 @@ vi config.yaml
  ```bash
 jruby bin/razor-admin -e production migrate-database
  ```
- Note: If you encounter an error with this command (mentioning `fast_gettext`), 
+ Note: If you encounter an error with this command (mentioning `fast_gettext`),
 try running it from the `razor-server` folder.
 
 4. Finally, deploy and start the application:
@@ -142,7 +142,7 @@ torquebox deploy --env production
 torquebox run --bind-address=0.0.0.0
  ```
 
-The server can be stopped and started by killing `torquebox`. 
+The server can be stopped and started by killing `torquebox`.
 To do so, kill the program and (press Control-C) in the terminal where it's running and reissue the
 `torquebox run --bind-address=0.0.0.0` command or touch `$(torquebox
 env JBOSS_HOME)/deployments/razor-server-knob.yml.deployed`.
@@ -171,8 +171,8 @@ subdirectory called microkernel with its contents.
 ## Razor Client Setup
 
 The Razor client is a command line utility that executes commands against the
-Razor server. To install the client, issue: `gem install razor-client`. Run 
-the following to get a list of all the collections and commands the server 
+Razor server. To install the client, issue: `gem install razor-client`. Run
+the following to get a list of all the collections and commands the server
 knows about.
 
     razor -u http://razor:8080/api --help
@@ -283,7 +283,7 @@ which will allow you to use a development environment to view code changes.
 Besides the prerequisites [above](#prerequisites-setup), you also need to install these additional
 tools:
 
-* [jRuby 1.7.8](http://jruby.org/): we recommend using 
+* [jRuby 1.7.8](http://jruby.org/): we recommend using
   [rbenv](https://github.com/sstephenson/rbenv) to install and manage different Ruby versions on your machine.
 * [Bundler](http://bundler.io/): run `gem install bundler`.
 * [Git](http://git-scm.com/): we are going to run the server from
