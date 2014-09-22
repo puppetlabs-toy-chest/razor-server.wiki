@@ -6,7 +6,7 @@
 
 This section describes how to get Razor set up and running. Once you've completed these steps, head over to [[Getting Started]] to learn how to use the Razor command line.
 
-**Note**: If you're a Puppet Enterprise user, you can install Razor via the PE tarball. See [Install Razor](https://docs.puppetlabs.com/pe/latest/razor_install.html) for more information.
+**Note**: If you're a Puppet Enterprise user, you should install Razor via the PE tarball. See [Install Razor](https://docs.puppetlabs.com/pe/latest/razor_install.html) for more information.
 
 ******
 
