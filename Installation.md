@@ -14,14 +14,19 @@ This section describes how to get Razor set up and running. Once you've complete
 
 Razor uses [PostgreSQL](http://www.postgresql.org/) as its database; you
 therefore need to have it installed somewhere, e.g. the machine that will
-be running your Razor server.
+be running your Razor server. Once PostgreSQL is up and running, you need
+to create a database user (`createuser -P razor`) and a database (`createdb
+-O razor razor_prd`)
 
-1. Create a user in PostgreSQL.
-1. Create a database in PostgreSQL. You can name it whatever you like. For these steps, we'll refer to it as `razor`.
-1. Verify that the user who will run the Razor server can connect to the razor database by running `psql -h 127.0.0.1 -l -U razor razor`. If this command prints a list of databases including `razor`, you're done. Otherwise, you'll most likely need to wrangle with the PostgreSQL access control rules in `pg_hba.conf`.
-    - *NOTE*: The JDBC PostgreSQL driver that Razor uses only supports TCP connections, not Unix domain sockets.
+You should verify that the user who will run the Razor server can connect
+to the razor database by running `psql -h 127.0.0.1 -l -U razor razor`. If
+this command prints a list of databases including `razor`, you're done. The
+[troubleshooting](#troubleshooting-database-connection-problems) section
+has some tips for how to resolve problems should the above command fail.
 
-The following is an example Puppet manifests installing Postgres using [puppetlabs-postgresql module](https://github.com/puppetlabs/puppetlabs-postgresql):
+The following is an example Puppet manifests installing Postgres using
+[puppetlabs-postgresql
+module](https://github.com/puppetlabs/puppetlabs-postgresql):
 
 ```puppet
 class { 'postgresql::globals':
@@ -250,17 +255,21 @@ database is running on `localhost`, that the database user is `razor`, and
 that the database is called `razor_dev`. Everything else is an advanced
 setup.
 
+1. Your database *must* be accessible via TCP since the JDBC PostgreSQL
+   driver that Razor uses only supports TCP connections, not Unix domain
+   sockets.
+
 1. Check [that your `pg_hba.conf`](http://www.postgresql.org/docs/9.2/interactive/client-authentication.html)
    allows connections via TCP for the user and database that you are using.
    The simplest, and least secure, version is: `host all all 127.0.0.1/32 md5`.
 
-2. Check that `psql` can connect to the database by running `psql -h
+1. Check that `psql` can connect to the database by running `psql -h
    127.0.0.1 -l -U razor`; this will print a list of all the
    databases on your PostgreSQL server.
 
-3. Check that sequel is [happy with your database connection URL](http://sequel.jeremyevans.net/rdoc/files/doc/opening_databases_rdoc.html):
+1. Check that sequel is [happy with your database connection URL](http://sequel.jeremyevans.net/rdoc/files/doc/opening_databases_rdoc.html):
    `sequel 'jdbc:postgresql:razor?user=razor&password=secret' -c 'puts DB.get{now{}}'`
    will print the current time and date as understood by the database.
 
-4. Check that the above is the sequel URL for `development.database_url` in
+1. Check that the above is the sequel URL for `development.database_url` in
    your `config.yaml` file.
