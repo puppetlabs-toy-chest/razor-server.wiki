@@ -46,7 +46,7 @@ postgresql::server::db { 'razor':
 
 There are two ways you can set up your server:
 
-* [From a release (recommended)](#installation-from-a-release): The easiest
+* [From packages (recommended)](#installing-packages): The easiest
   way to get a Razor server going.
 * [From source (development)](#installation-from-source): The right
   approach when you want to help with the development of Razor, or want to
@@ -60,7 +60,7 @@ configuration settings in `config.yaml`:
   server can store OS repos, and should therefore have a good amount of
   available space.
 
-### Installation From a Release
+### Installing packages
 
 We make releases of Razor available in packages for a variety of operating
 systems. The
