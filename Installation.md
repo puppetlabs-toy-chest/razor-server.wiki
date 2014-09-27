@@ -179,6 +179,14 @@ set these configurations settings. Note that this works for dnsmasq 2.45. Also, 
 
 Copy `undionly.kpxe` and `bootstrap.ipxe` to `/var/lib/tftpboot`.
 
+### Using Windows DHCP Server ###
+How to setup iPXE on Windows DHCP is explain at http://ipxe.org/howto/msdhcp.
+
+Following changes to work with razor:
+
+Set Option 066 to your tftp-servers hostname, e.g. razor
+Set Option 066 for iPXE to bootstrap.ipxe (full url not possible).
+
 ### Using libvirt Machines
 
 To simply try out Razor, virtual machines are perfect. If you're using
