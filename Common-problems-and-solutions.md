@@ -11,6 +11,12 @@ this command, which will modify the kickstart template to add the two devices:
 
 Other tasks may have similar workarounds available.
 
+## Do not use Mac Disk Utility to extract Windows ISO image files
+
+Using Mac Disk Utility to extract Windows ISO files will result in missing file, for example the SPWIZENG.DLL will not be created when extracting Windows 2012R2 ISO image file, the SPWIZENG.DLL file is needed for window setup. 
+
+There are many reasons to cause the failure 'Exec Format error' in iPXE boot with Razor, using Mac Disk Utility to extract Windows ISO image is one of them.
+
 ## spec tests fail on various text related things
 
 Check that your PostgreSQL database was created with the `UTF-8` encoding, which we depend on in order to manage text strings correctly.  Newer versions default to this, but older versions may default to a locale-specific encoding that will cause failures.
