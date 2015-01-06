@@ -58,7 +58,7 @@ configuration settings in `config.yaml`:
   like `'jdbc:postgresql:razor?user=razor&password=secret'`.
 * The `repo_store_root`. This should point to a directory where the Razor
   server can store OS repos, and should therefore have a good amount of
-  available space.
+  available space and be writable by user `razor`.
 
 ### Installing packages
 
