@@ -22,7 +22,7 @@ There are many reasons to cause the failure 'Exec Format error' in iPXE boot wit
 Check that your PostgreSQL database was created with the `UTF-8` encoding, which we depend on in order to manage text strings correctly.  Newer versions default to this, but older versions may default to a locale-specific encoding that will cause failures.
 
 ## /bin/systemctl status razor-server.status -l error on Centos 7
-After getting PostgreSQL and Razor Server installed, there may be an issue starting the razor-server service with systemd:
+After getting Postgresql and Razor Server installed, there may be an issue starting the razor-server service with systemd:
 ```
 JBAS014775:    New missing/unsatisfied dependencies:
       service jboss.binding.http (missing) dependents: [service jboss.web.connector.http]
