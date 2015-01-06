@@ -19,7 +19,7 @@ to create a database user (`createuser -P razor`) and a database (`createdb
 -O razor razor_prd`)
 
 You should verify that the user who will run the Razor server can connect
-to the razor database by running `psql -h 127.0.0.1 -l -U razor razor`. If
+to the razor database by running `psql -h 127.0.0.1 -l -U razor razor_prd`. If
 this command prints a list of databases including `razor`, you're done. The
 [troubleshooting](#troubleshooting-database-connection-problems) section
 has some tips for how to resolve problems should the above command fail.
