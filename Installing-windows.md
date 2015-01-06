@@ -4,7 +4,7 @@ Currently, Razor's Windows support is *ALPHA* quality.  This means it's buggy, m
 
 For licensing reasons, you will need to have your own copies of Windows available: both the installer content, and the [Windows Assessment and Deployment](http://msdn.microsoft.com/en-us/library/windows/hardware/hh825486.aspx) toolkit, containing the Windows PE environment used to automate the Windows installer.
 
-The Windows installer support has been testing with:
+The Windows installer support has been tested with:
  * WinPE 4 amd64 built on Windows 8.0 amd64
  * VMWare Fusion VM
  * Windows 8 Professional installed to VM
