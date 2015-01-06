@@ -29,8 +29,8 @@ JBAS014775:    New missing/unsatisfied dependencies:
 ```
 To address the issue, change the line `<socket-binding name='http' port='${http.port:8080}'/>` to `<socket-binding name='http' port='8080'/>` in `/var/lib/razor-torquebox/configuration/standalone.xml`. This has not been encountered on any other systems.
 
-## Missing dependency on el5
-Installing Razor Server with the rpm package provided by yum.puppetlabs.com will fail due to missing the dependency `libarchive-devel`.
+## Missing `libarchive-devel` dependency on el5
+Installing Razor Server with the rpm package provided by yum.puppetlabs.com will fail due to missing the dependency `libarchive-devel`. This can be fixed by enabling the EPEL repo on el5, which provides the libarchive package. More information available at https://fedoraproject.org/wiki/EPEL
 
 ## Postresql 9.1 or later required
 If you are using an older version of Postgresql, you will see an error similar to `ERROR -- razor.sequel: Java::OrgPostgresqlUtil::PSQLException: ERROR: syntax error at or near "DEFERRABLE"`. More information available at https://groups.google.com/forum/#!topic/puppet-razor/Cxcz56GXUbk
