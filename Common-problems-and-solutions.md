@@ -32,5 +32,5 @@ To address the issue, change the line `<socket-binding name='http' port='${http.
 ## Missing dependency on el5
 Installing Razor Server with the rpm package provided by yum.puppetlabs.com will fail due to missing the dependency `libarchive-devel`.
 
-## PostreSQL 9.1 or later required
-If you are using an older version of PostgreSQL, you will see an error similar to `ERROR -- razor.sequel: Java::OrgPostgresqlUtil::PSQLException: ERROR: syntax error at or near "DEFERRABLE"`. More information available at https://groups.google.com/forum/#!topic/puppet-razor/Cxcz56GXUbk
+## Postresql 9.1 or later required
+If you are using an older version of Postgresql, you will see an error similar to `ERROR -- razor.sequel: Java::OrgPostgresqlUtil::PSQLException: ERROR: syntax error at or near "DEFERRABLE"`. More information available at https://groups.google.com/forum/#!topic/puppet-razor/Cxcz56GXUbk
