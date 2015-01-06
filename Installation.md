@@ -76,8 +76,7 @@ After installing the `razor-server` package, you need to edit
 setting. Once that is done, you can load the Razor database schema into
 your PostgreSQL database, and finally start the service:
 
-    # cd /opt/razor/bin
-    # PATH=/opt/razor-torquebox/jruby/bin:$PATH ./razor-admin -e production migrate-database
+    # razor-admin -e production migrate-database
     # service razor-server start
 
 ### Verify Your Installation
