@@ -28,3 +28,6 @@ JBAS014775:    New missing/unsatisfied dependencies:
       service jboss.binding.http (missing) dependents: [service jboss.web.connector.http]
 ```
 To address the issue, change the line `<socket-binding name='http' port='${http.port:8080}'/>` to `<socket-binding name='http' port='8080'/>` in `/var/lib/razor-torquebox/configuration/standalone.xml`. This has not been encountered on any other systems.
+
+## Missing dependency on el5
+Installing Razor Server with the rpm package provided by yum.puppetlabs.com will fail due to missing the dependency `libarchive-devel`.
