@@ -19,9 +19,9 @@ to create a database user (`createuser -P razor`) and a database (`createdb
 -O razor razor_prd`)
 
 You should verify that the user who will run the Razor server can connect
-to the razor database by running `psql -h 127.0.0.1 -l -U razor razor_prd`. If
-this command prints a list of databases including `razor`, you're done. The
-[troubleshooting](#troubleshooting-database-connection-problems) section
+to the razor database by running `psql -l -U razor razor_prd`. If
+this command prints a list of databases including `razor_prd`, you're done.
+The [troubleshooting](#troubleshooting-database-connection-problems) section
 has some tips for how to resolve problems should the above command fail.
 
 The following is an example Puppet manifests installing Postgres using
@@ -270,6 +270,7 @@ setup.
 1. Check [that your `pg_hba.conf`](http://www.postgresql.org/docs/9.2/interactive/client-authentication.html)
    allows connections via TCP for the user and database that you are using.
    The simplest, and least secure, version is: `host all all 127.0.0.1/32 md5`.
+   (Note: EL 7 
 
 1. Check that `psql` can connect to the database by running `psql -h
    127.0.0.1 -l -U razor`; this will print a list of all the
