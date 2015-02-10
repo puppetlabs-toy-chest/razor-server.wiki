@@ -44,7 +44,7 @@ NOTE: There are several alternative methods for step 4. For example, you could m
 
 Next, configure a SMB server on the Razor server, exporting the Razor repositories.  This is necessary as the WinPE environment can't use an HTTP source for installation, and neither can the Windows 8 installer software.
 
-This is a fairly simple share: allow anonymous access, call it `razor`, and point it to your repo store root.  (eg: the one from your config.yaml file.)  Mine looks like this:
+This is a fairly simple share: allow anonymous access, call it `razor`, and point it to your repo store root.  (e.g.: the one from your config.yaml file.)  smb.conf (e.g. /etc/samba/smb.conf) should look like this:
 
 <pre>
 [razor]
