@@ -22,14 +22,16 @@ Operator                       |Returns                                         
 -------------------------------|-------------------------------------------------|-------
 `["=", arg1, arg2]`            |true if `arg1` and `arg2` are equal (case-sensitive for strings) |`"eq"`
 `["!=", arg1, arg2]`            |true if `arg1` and `arg2` are not equal (case-sensitive for strings) |`"neq"`
+`["like", arg1, arg2]`         |true if `arg1` (string) matches the regular expression generated from `arg2` (string) (**Coming soon**)|
 `["and", arg1, ..., argn]`     |true if all arguments are true|
 `["or", arg1, ..., argn]`      |true if any argument is true|
 `["not", arg]`                 |logical negation of `arg`, where any value other than `false` and `nil` is considered true|
 `["fact", arg1 (, arg2)]`      |the fact named `arg1` for the current node|
-`["metadata", arg1 (, arg2)]`  |the metadata entry `arg1` for the current node|
+`["metadata", arg1 (, arg2)]`  |the metadata entry `arg1` for the current node (error if returns array/hash)|
 `["tag", arg]`                 |the result (a boolean) of evaluating the tag with name `arg` against the current node|
 `["in", arg1, arg2, ..., argn]`|true if `arg1` equals one of `arg2` .. `argn`  |
 `["num", arg1]`                |`arg1` as a numeric value, or raises an error  |
+`["str", arg1]`                |`arg1` as a string value (**Coming soon**) |
 `[">", arg1, arg2]`            |true if `arg1` is strictly greater than `arg2` |`"gt"`
 `["<", arg1, arg2]`            |true if `arg1` is strictly less than `arg2`    |`"lt"`
 `[">=", arg1, arg2]`           |true if `arg1` is greater than or equal to `arg2`|`"gte"`
