@@ -29,6 +29,11 @@ JBAS014775:    New missing/unsatisfied dependencies:
 ```
 To address the issue, change the line `<socket-binding name='http' port='${http.port:8080}'/>` to `<socket-binding name='http' port='8080'/>` in `/var/lib/razor-torquebox/configuration/standalone.xml`. This has not been encountered on any other systems.
 
+## Ubuntu/Debian tasks require fully qualified URL for razor server
+If the URL for the Razor server does not contain a period (e.g. http://razor:8150/svc), the domain will
+be guessed from the preseed file's provided hostname. This is an unfortunate feature in how the preseed
+file is fetched from the kernel arguments. See the [Debian documentation](https://www.debian.org/releases/stable/i386/apbs02.html.en#preseed-auto) for more information.
+
 ## Missing `libarchive-devel` dependency on el5
 Installing Razor Server with the rpm package provided by yum.puppetlabs.com will fail due to missing the dependency `libarchive-devel`. This can be fixed by enabling the EPEL repo on el5, which provides the libarchive package. More information available at https://fedoraproject.org/wiki/EPEL
 
