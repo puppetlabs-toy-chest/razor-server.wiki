@@ -17,6 +17,10 @@ Using Mac Disk Utility to extract Windows ISO files will result in missing file,
 
 There are many reasons to cause the failure 'Exec Format error' in iPXE boot with Razor, using Mac Disk Utility to extract Windows ISO image is one of them.
 
+## VirtualBox "Could not select: Exec format error ( http://ipxe.org/2e008001)" on version 4.3.26
+
+This may be fixed by installing the VirtualBox Extension Pack for 4.3.26 from [the official VirtualBox page](https://www.virtualbox.org/wiki/Downloads).
+
 ## spec tests fail on various text related things
 
 Check that your PostgreSQL database was created with the `UTF-8` encoding, which we depend on in order to manage text strings correctly.  Newer versions default to this, but older versions may default to a locale-specific encoding that will cause failures.
