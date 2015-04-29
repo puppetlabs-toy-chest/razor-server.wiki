@@ -26,6 +26,7 @@ This may be fixed by installing the VirtualBox Extension Pack for 4.3.26 from [t
 VirtualBox ipxe, even with the extension, seems to need manual intervention - warm reboots don't respond properly to the DHCP info so you have to power off/on during the installation.  To get around this boot from a ipxe floppy device and this will go through the installation without intervention at the various reboots (Caveat - Centos6.6 minimal install worked so far with razor's Centos task).
 
 Build the ipxe.dsk floppy:
+
       git clone git://git.ipxe.org/ipxe.git
       cd ipxe/src
       make bin/ipxe.dsk
