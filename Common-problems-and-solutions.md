@@ -1,6 +1,6 @@
 ## undefined method `encode_www_form' for URI:Module
 
-This results from using an older version of Ruby to run the razor-client. It is recommended to use 1.9.3 for the client, though later versions should work too.
+This results from using an older version of Ruby to run the razor-client. It is recommended to use 1.9.3 for the client, though later versions should work too. The ticket tracking the fix for this is [here](https://tickets.puppetlabs.com/browse/RAZOR-572).
 
 ## API results only use `localhost` in the URL, breaking remote `razor-client`
 
