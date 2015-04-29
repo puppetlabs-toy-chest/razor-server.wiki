@@ -21,6 +21,17 @@ There are many reasons to cause the failure 'Exec Format error' in iPXE boot wit
 
 This may be fixed by installing the VirtualBox Extension Pack for 4.3.26 from [the official VirtualBox page](https://www.virtualbox.org/wiki/Downloads).
 
+## VirtualBox ipxe requires manual restarts during OS installation 
+
+VirtualBox ipxe, even with the extension, seems to need manual intervention - warm reboots don't respond properly to the DHCP info so you have to power off/on during the installation.  To get around this boot from a ipxe floppy device and this will go through the installation without intervention at the various reboots (Caveat - Centos6.6 minimal install worked so far with razor's Centos task).
+
+Build the ipxe.dsk floppy:
+    git clone git://git.ipxe.org/ipxe.git
+    cd ipxe/src
+    make bin/ipxe.dsk
+
+On your virtualbox add the floppy by going to settings->storage->right click in the storage tree box->add floppy controller->add disk->choose disk->your ipxe.dsk. (You need a separate copy of the ipxe.dsk file for each machine if booting more than 1 at once).
+
 ## spec tests fail on various text related things
 
 Check that your PostgreSQL database was created with the `UTF-8` encoding, which we depend on in order to manage text strings correctly.  Newer versions default to this, but older versions may default to a locale-specific encoding that will cause failures.
