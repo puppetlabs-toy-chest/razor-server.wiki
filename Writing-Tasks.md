@@ -58,6 +58,10 @@ Templates can use the following helpers to generate URL's that point back
 to the server. All of them respond to a `GET` request, even the ones that
 make changes on the server:
 
+* `task`: This includes attributes such as name, os, os_version, 
+  boot_seq, label, description, base, and architecture.
+* `node`: This includes attributes such as name, metadata, and facts.
+* `repo`: This includes attributes such as name, iso_url, url.
 * `file_url(TEMPLATE)`: the URL that will retrieve `TEMPLATE.erb` (after
   evaluation) from the current node's task
 * `repo_url(PATH)`: the URL to the file at `PATH` in the current repo
