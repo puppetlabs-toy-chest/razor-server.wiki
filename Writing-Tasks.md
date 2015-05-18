@@ -60,7 +60,10 @@ make changes on the server:
 
 * `task`: This includes attributes such as name, os, os_version, 
   boot_seq, label, description, base, and architecture.
-* `node`: This includes attributes such as name, metadata, and facts.
+* `node`: This includes attributes such as name, metadata, hostname, 
+  facts, and root_password.
+  * `policy`: The node's policy, containing attributes such as name and
+    broker.
 * `repo`: This includes attributes such as name, iso_url, url.
 * `file_url(TEMPLATE)`: the URL that will retrieve `TEMPLATE.erb` (after
   evaluation) from the current node's task
