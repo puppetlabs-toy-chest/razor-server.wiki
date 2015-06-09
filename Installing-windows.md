@@ -10,7 +10,7 @@ The Windows installer support has been tested with:
  * Windows 8 Professional installed to VM
 
 # Getting Started
-Right now it is assumed that your DHCP server and your Razor server are on the same IP address, or that you forward HTTP on port 8080 from the DHCP server to the Razor server. If your DHCP server and Razor server are not on the same IP Address, you must hard code the IP Address or FQDN in the razor-client.ps1 file, before building your WinPE image.
+Right now it is assumed that your DHCP server and your Razor server are on the same IP address, or that you forward HTTP on port 8150 from the DHCP server to the Razor server. If your DHCP server and Razor server are not on the same IP Address, or your Razor server is running on the open source default of port 8080, you must hard code the IP Address or FQDN in the razor-client.ps1 file, before building your WinPE image.
 
 # Setting up for Windows installation
 
