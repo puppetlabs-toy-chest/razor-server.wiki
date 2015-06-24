@@ -1,6 +1,6 @@
-* [Creating Basic Objects](#basic-creation)
-* [Investigating Nodes](#nodes)
-* [Browsing Other Objects](#browsing)
+* [Creating Basic Objects](#creating-basic-objects)
+* [Investigating Nodes](#investigating-nodes)
+* [Browsing Other Objects](#browsing-other-objects)
 
 ***
 
@@ -38,7 +38,6 @@ Or you can set the `RAZOR_API` environment variable:
 
     RAZOR_API=http://razor:8080/api razor nodes
 
-<a id="basic-creation"/>
 ## Creating Basic Objects
 
 To use Razor, you need to create repos, brokers, tags, and policies on the
