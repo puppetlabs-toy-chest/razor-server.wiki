@@ -149,6 +149,19 @@ human-readable message; additional properties can be set. Example:
 * `node-facts-changed`: triggered whenever a node changes its facts.
 * `node-install-finished`: triggered when a policy finishes its last step.
 
+## Development Tools
+
+There are three commands which may help with writing custom hooks:
+
+- The `run-hook` command can be used to arbitrarily execute a hook with a given
+  node input (and policy if applicable). Note that only "node-bound-to-policy" and
+  "node-unbound-from-policy" will include the policy when executing the hook.
+- The `update-hook-configuration` command can be used to reset a hook's
+  configuration. This is helpful when you are testing that the hook's output
+  correctly updates a hook's configuration.
+- The `update-node-metadata` command can be used to reset a node's metadata. This
+  is helpful when you are testing that a hook's output correctly updates a node's
+  metadata.
 
 ## Sample input
 
@@ -227,3 +240,110 @@ The input to the hook script will be in JSON, containing a structure like below:
     }
   }
 }
+
+## Input format
+
+The input will contain these keys, where many will disappear if their value is
+null:
+
+- hook
+    - id
+    - name
+    - type (this is the hook type)
+    - configuration
+    - cause (this is the event string, e.g. `node-booted`)
+- node
+    - id
+    - name
+    - hw_info
+    - dhcp_mac
+    - tags (array of hash; use `name` for each)
+    - facts
+    - metadata
+    - state
+        - installed
+        - installed_at
+        - stage
+    - power
+        - desired_power_state
+        - last_known_power_state
+        - last_power_state_update_at
+    - hostname
+    - root_password
+    - ipmi
+        - hostname
+        - username
+    - last_checkin
+- policy (for `node-bound-to-policy` and `node-unbound-from-policy` events only)
+    - id
+    - name
+    - repo (object; use `name`)
+    - task (object; use `name`)
+    - broker (object; use `name`)
+    - enabled
+    - hostname_pattern
+    - root_password
+    - tags => (array of objects; use `name` in each)
+    - nodes
+        - count
+
+## Sample hook
+
+Here is an example of a basic hook that will count the number of times Razor
+registers a node. Let's name the hook `counter` and create a corresponding
+directory for the hook type, `counter.hook`, inside the `hooks` directory. We
+can store the current count as a configuration entry with the key `count`. Thus
+the `configuration.yaml` file might look like this:
+
+    ---
+    count:
+      description: "The current value of the counter"
+      default: 0
+
+We want to write a script that runs whenever a node gets bound to
+a policy, so we make a file called `node-bound-to-policy` and place it in the
+`counter.hook` folder. We can then write this script, which reads in the
+current configuration value, increments it, then returns some JSON to update
+the configuration on the hook object:
+
+    #! /bin/bash
+
+    json=$(< /dev/stdin)
+
+    name=$(jq '.hook.name' <<< $json)
+    value=$(( $(jq '.hook.config.count' <<< $json) + 1 ))
+
+    cat <<EOF
+    {
+      "hook": {
+        "configuration": {
+          "update": {
+            "count": $value
+          }
+        }
+      },
+      "node": {
+        "metadata": {
+          $name: $value
+        }
+      }
+    }
+    EOF
+
+Note that this script uses [`jq`](http://stedolan.github.io/jq/), a bash JSON manipulation framework.
+This must be on the $PATH in order for execution to succeed.
+
+That completes the hook type. Next, we'll create the hook object which will
+store the configuration via:
+
+    razor create-hook --name counter --hook-type counter
+
+Since the configuration is absent from this creation call, the default value
+of 0 in `configuration.yaml` is used. Alternatively, this could be set using
+`--configuration count=0` or `--c count=0`.
+
+The hook is now ready to go. You can query the existing hooks in a system via
+`razor hooks`. To query the current value of the hook's configuration,
+`razor hooks counter` will show `count` initially set to 0. When a node gets
+bound to a policy, the `node-bound-to-policy` script will be triggered,
+yielding a new configuration value of 1.
