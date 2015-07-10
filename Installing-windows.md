@@ -5,9 +5,9 @@ Currently, Razor's Windows support is *ALPHA* quality.  This means it's buggy, m
 For licensing reasons, you will need to have your own copies of Windows available: both the installer content, and the [Windows Assessment and Deployment](http://msdn.microsoft.com/en-us/library/windows/hardware/hh825486.aspx) toolkit, containing the Windows PE environment used to automate the Windows installer.
 
 The Windows installer support has been tested with:
- * WinPE 4 amd64 built on Windows 8.0 amd64
- * VMWare Fusion VM
- * Windows 8 Professional installed to VM
+ * WinPE 4.0 AMD64 built on Windows 8.0, Windows 2012R2, and Windows 2008R2 AMD64
+ * VMWare Fusion VMs and physical machines
+ * Windows 8 Professional, 2012R2, and 2008R2 installed to VM and physical server
 
 # Getting Started
 Right now it is assumed that your DHCP server and your Razor server are on the same IP address, or that you forward HTTP on port 8150 from the DHCP server to the Razor server. If your DHCP server and Razor server are not on the same IP Address, or your Razor server is running on the open source default of port 8080, you must hard code the IP Address or FQDN in the razor-client.ps1 file, before building your WinPE image.
@@ -21,7 +21,7 @@ Getting Windows installable is a multi-step process: licensing on Windows PE req
 3. Change into that directory.  (I used `c:\build`, but anything should be good.)
 4. Run `powershell -executionpolicy bypass -noninteractive -file build-razor-winpe.ps1` to run the build script.
 
-This will take some time.  Quite some time.  It will eventually output an image matching `razor-winpe\*.wim` under the current working directory.  This is your custom WinPE image with the required components to work with the Razor server.
+This will take some time.  Quite some time.  It will eventually output an image matching `razor-winpe\winpe.wim` under the current working directory.  This is your custom WinPE image with the required components to work with the Razor server.
 
 ### Create Repo
 Next, create the repository from your Windows installer.  This is done in the usual way; unfortunately, I found that my Windows DVD image triggered a bug in `libarchive` that prevented unpacking.  You can use a tool like `7zip` to unpack the Windows ISO image without going through libarchive.
