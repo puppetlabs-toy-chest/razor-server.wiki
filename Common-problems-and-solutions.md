@@ -2,6 +2,10 @@
 
 This results from using an older version of Ruby to run the razor-client. It is recommended to use 1.9.3 for the client, though later versions should work too. The ticket tracking the fix for this is [here](https://tickets.puppetlabs.com/browse/RAZOR-572).
 
+## "Cannot convert argument "0", with value: "ProgramFilesX86", for "GetFolderPath"
+
+This occurs when trying to build the Windows 2008R2 winpe image with an older version of Powershell. To fix this issue, install the Windows Management Framework version 4.0.
+
 ## API results only use `localhost` in the URL, breaking remote `razor-client`
 
 The URL returned in the `/api` endpoints is actually generated at runtime based on the hostname you contact.  This comes up from the Ruby Rack code, rather than anything we directly control.  Generally speaking this tries to resolve your hostname correctly -- and the most common cause of trouble is an entry in `/etc/hosts` that leads to resolving your server as "localhost" rather than the expected FQDN.  Check there first.
