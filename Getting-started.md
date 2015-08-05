@@ -154,7 +154,7 @@ It is possible to navigate further into related objects, for example,
     +---------------------------+--------+-------------+----------+-------------+----------+---------+--------+
 
 *Note: Output display for this particular query may not display properly due to [this issue](https://tickets.puppetlabs.com/browse/RAZOR-271),
-but will be fixed in a forthcoming release. As a workaround, use `razor --full nodes node42 log`.*
+but will be fixed in a forthcoming release. As a workaround, use `razor nodes node42 log --full`.*
 
 <a id="browsing"/>
 ## Browsing Other Objects
