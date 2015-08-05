@@ -21,7 +21,7 @@ Getting Windows installable is a multi-step process: licensing on Windows PE req
 3. Change into that directory.  (I used `c:\build`, but anything should be good.)
 4. Run `powershell -executionpolicy bypass -noninteractive -file build-razor-winpe.ps1` to run the build script.
 
-This will take some time.  Quite some time.  It will eventually output an image matching `razor-winpe\winpe.wim` under the current working directory.  This is your custom WinPE image with the required components to work with the Razor server.
+This will take some time.  Quite some time.  It will eventually output an image matching `razor-winpe\*.wim` under the current working directory.  This is your custom WinPE image with the required components to work with the Razor server.
 
 ### Create Repo
 Next, create the repository from your Windows installer.  This is done in the usual way; unfortunately, I found that my Windows DVD image triggered a bug in `libarchive` that prevented unpacking.  You can use a tool like `7zip` to unpack the Windows ISO image without going through libarchive.
