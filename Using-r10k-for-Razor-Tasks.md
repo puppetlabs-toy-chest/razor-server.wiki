@@ -1,4 +1,4 @@
-##Using r10k with Razor
+## Using r10k with Razor
 R10k can be configured for automatic deployment of Razor tags, hooks, etc. that are stored in git.  This allows custom code to be shared between multiple Razor servers (most likely test and production), as well as enables version control for Razor custom code.
 
 In general, the process is quite similar to configuring r10k for Puppet masters (see the r10k documentation), with a few caveats:
@@ -17,7 +17,7 @@ If configuring the r10k webhook, it is necessary to specify that mcollective sho
    * https://github.com/abrader/abrader-gms
    * https://github.com/puppetlabs/puppetlabs-stdlib
 
-### Example Code
+**Example Code**
 In a local (non-module) manifest, e.g. profile/manifest/razor.pp:
 ```
     $gitlab_server        = hiera('gitlab_server')
@@ -92,7 +92,7 @@ In a local (non-module) manifest, e.g. profile/manifest/razor.pp:
     }
 ```
 
-With r10k is configured, it's also necessary to configure razor config file to use the new environment path for tasks (and hooks, etc. as desired):
+With r10k is configured, it's also necessary to configure the razor config file to use the new environment path for tasks (and hooks, etc. as desired), e.g. in profile/manifest/razor.pp:
 
 ```
     $task_path            = hiera('razor::task_path','/etc/puppetlabs/razor/environments/release/tasks:/opt/puppet/share/razor-server/tasks:tasks')
