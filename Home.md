@@ -47,6 +47,7 @@ and [[install it|Installation]].
 * [[Developer Setup]]: Set up your environment to start developing Razor code
 * [[Node Identity]]: Learn how to identify nodes with Razor
 * [[Securing the Server]]: Control how Razor is accessed
+* [[Using R10K]]: Configuring r10k for Razor tasks, etc.
 * [API Reference and Use](https://github.com/puppetlabs/razor-server/blob/master/doc/api.md): Find out how to use the Razor query and command APIs
 * Reference
   * [[Configuration]]
