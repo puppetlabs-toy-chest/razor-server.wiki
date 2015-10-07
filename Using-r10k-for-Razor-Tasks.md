@@ -1,10 +1,15 @@
+It is possible to configure r10k for automatic deployment of Razor tags, hooks, etc. that are stored in git.  This allows customizations to be shared between multiple Razor servers (most likely test and production), as well as to enable version control for Razor custom code.
+
+Since r10k is bundled with Puppet Enterprise 3.8+ on the masters, it is necessary when running PE to instruct r10k that it actually does need to do a full install on the Razor server (puppet_master => false).  It's also necessary, if configuring the r10k webhook, to specify that mcollective should not be used as the Razor server likely is not a MCollective broker or hub (use_mcollective => false). Otherwise, the process is quite similar to configuring r10k for Puppet masters (see the r10k documentation).
+
 Notes:
 * This example is for Puppet Enterprise.  If using FOSS, on the r10k class you may need to remove puppet_master=false (it may be fine to leave it) and change the provider type away from pe_gem.
 * This example is for gitlab.  Modify as necessary if using github, etc.  
-* Modules used:
+* Modules used in the code example:
    * https://github.com/acidprime/r10k
    * https://github.com/jtopjian/puppet-sshkeys
    * https://forge.puppetlabs.com/zack/r10k
+   * https://github.com/abrader/abrader-gms
    * https://github.com/puppetlabs/puppetlabs-stdlib
 
 In a local (non-module) manifest, e.g. profile/manifest/razor.pp:
