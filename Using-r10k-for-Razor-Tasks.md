@@ -17,7 +17,7 @@ If configuring the r10k webhook, it is necessary to specify that mcollective sho
    * https://github.com/abrader/abrader-gms
    * https://github.com/puppetlabs/puppetlabs-stdlib
 
-**Example Code**
+#### Example Code
 In a local (non-module) manifest, e.g. profile/manifest/razor.pp:
 ```
     $gitlab_server        = hiera('gitlab_server')
