@@ -5,9 +5,27 @@ In order to provision RHEL5 nodes, there are some differences from standard RedH
 #### Serve the ISO image over port 80
 RHEL5 does not appear to take a custom port for the installer.  It is possible to use the puppetlabs-apache module and hiera to serve up the ISO when mounted loopback:
 
-**Example entry in /etc/fstab**:
+**Example code for NFS rhel5 ISO**:
 ```
-/repo/RedHat/ISO/rhel-server-5.10-x86_64-dvd.iso        /rhel5  iso9660 ro,loop 0       0
+  mount { $mntrepo_name :
+    ensure   => 'mounted',
+    device   => $mntrepo_device,
+    fstype   => 'nfs',
+    options  => 'soft,intr,tcp',
+    remounts => false,
+    atboot   => true,
+    require  => File[$mntrepo_name],
+  }
+
+  mount { '/rhel5':
+    ensure   => 'mounted',
+    device   => "${mntrepo_name}/RedHat/ISO/rhel-server-5.10-x86_64-dvd.iso",
+    fstype   => 'iso9660',
+    options  => 'ro,loop',
+    remounts => true,
+    atboot   => true,
+    require  => [ File['/rhel5'], Mount[$mntrepo_name] ],
+  }
 ```
 
 **Example apache entries in hiera**:
