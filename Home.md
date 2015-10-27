@@ -23,18 +23,6 @@ We'd like to hear from you. Find us here for feedback and questions:
 * Razor mailing list: [puppet-razor](http://groups.google.com/group/puppet-razor)
 * Bug and issue tracking: [Razor in JIRA](https://tickets.puppetlabs.com/browse/RAZOR)
 
-***
-
-This Razor Tech Preview is a [0.x release](http://sember.org). This means that we might make
-backwards incompatible changes, especially to the database schema, that
-could require you to rebuild all the machines that Razor is managing. Therefore, the
-current code base is perfectly suitable for evaluation and smaller lab
-setups, but not recommended for production use. Download the
-[latest release](http://links.puppetlabs.com/razor-server-latest.zip)
-([gpg signature](http://links.puppetlabs.com/razor-server-latest.zip.sig))
-and [[install it|Installation]].
-
-
 #### Pages
 
 * [[Installation]]: Get a Razor environment up and running
