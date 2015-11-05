@@ -10,6 +10,10 @@ This occurs when trying to build the Windows 2008R2 winpe image with an older ve
 
 On VMWare, the "starting wpeinit to detect and boot network hardware" message may appear in a frozen state for long periods of time. This can be resolved by going to "Add => New", then 'More options', 'Create a custom virtual machine', then select the image type under Microsoft Windows and continue through the rest of the steps. After that, reboot the machine.
 
+## "Could not boot image: Result too large"
+
+This occurs for a number of reasons related to booting. Most often, either the URL for razor-server is incorrect or the server returned an invalid response. Check the URL displayed in the console just prior to this error message to see what is being returned by visiting it in a browser.
+
 ## API results only use `localhost` in the URL, breaking remote `razor-client`
 
 The URL returned in the `/api` endpoints is actually generated at runtime based on the hostname you contact.  This comes up from the Ruby Rack code, rather than anything we directly control.  Generally speaking this tries to resolve your hostname correctly -- and the most common cause of trouble is an entry in `/etc/hosts` that leads to resolving your server as "localhost" rather than the expected FQDN.  Check there first.
