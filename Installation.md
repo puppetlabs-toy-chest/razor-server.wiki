@@ -82,7 +82,7 @@ your PostgreSQL database, and finally start the service:
 ### Verify Your Installation
 
 After you've followed one of the above installation methods, you should be
-able to go to `http://localhost:8080/api` and get the API entrypoint that
+able to go to `http://localhost:8150/api` and get the API entrypoint that
 will give you a JSON document that talks about `collections` and
 `commands`.
 
@@ -105,7 +105,7 @@ Razor server. To install the client, issue: `gem install razor-client`. Run
 the following to get a list of all the collections and commands the server
 knows about.
 
-    razor -u http://razor:8080/api --help
+    razor -u http://razor:8150/api --help
 
 Make sure that the hostname in the URL above is correct and points to where
 your Razor server is running.
@@ -130,7 +130,7 @@ Put the following files into your TFTP server's directory (usually
   [ipxe](http://ipxe.org/) website describes how to do this.
 * Save the Razor iPXE bootstrap script as `bootstrap.ipxe`. Your server
   will generate this when you go to
-  `http://razor:8080/api/microkernel/bootstrap?nic_max=N`. Do not use
+  `http://razor:8150/api/microkernel/bootstrap?nic_max=N`. Do not use
   `localhost` as the hostname in this URL, as the hostname gets embedded in
   the bootstrap script, and must be the hostname that your machines will
   use to reach the server when they boot. The `nic_max` parameter indicates
@@ -202,7 +202,7 @@ embedded. The ins and outs are documented on the
 For example, to generate an ISO that has Razor's `bootstrap.ipxe` embedded
 do the following:
 
-    curl -o /tmp/bootstrap.ipxe http://razor:8080/api/microkernel/bootstrap
+    curl -o /tmp/bootstrap.ipxe http://razor:8150/api/microkernel/bootstrap
     git clone http://git.ipxe.org/ipxe.git
     cd ipxe/src
     make EMBED=/tmp/bootstrap.ipxe bin/ipxe.iso
@@ -248,7 +248,7 @@ torquebox deploy --env production
 torquebox run --bind-address 0.0.0.0
 ```
 
-If your TorqueBox runs, but is not giving any useful answer on requests to the http://localhost:8080/api URL, for example, if you get error 404 Resource not found, stop TorqueBox. Then, redeploy TorqueBox using the --env parameter and give the environment you want to use. After a restart, TorqueBox should answer as expected.
+If your TorqueBox runs, but is not giving any useful answer on requests to the http://localhost:8150/api URL, for example, if you get error 404 Resource not found, stop TorqueBox. Then, redeploy TorqueBox using the --env parameter and give the environment you want to use. After a restart, TorqueBox should answer as expected.
 
 When you want to update the server, simply run `git pull` and touch
 `$(torquebox env JBOSS_HOME)/deployments/razor-server-knob.yml.deployed`.
