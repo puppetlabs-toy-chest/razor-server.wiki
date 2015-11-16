@@ -108,9 +108,11 @@ knows about.
     razor -u http://razor:8150/api --help
 
 Make sure that the hostname in the URL above is correct and points to where
-your Razor server is running.
+your Razor server is running. If the Razor server is on the same machine as
+the Razor client, you should be able to omit the `-u http://razor:8150/api`
+argument.
 
-The client can be run under MRI Ruby; any 1.9.3 compatible Ruby should
+The client can be run under MRI Ruby; any 1.8.7+ Ruby should
 work. Since `jruby` is quite slow to start up, MRI actually is much more
 comfortable for the client.
 
