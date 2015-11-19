@@ -2,6 +2,7 @@
 * [Razor Server Setup](#razor-server-setup)
 * [Razor Client Setup](#razor-client-setup)
 * [PXE Setup](#pxe-setup)
+* [Upgrading](#upgrading)
 * [Troubleshoot Database Connection Problems](#troubleshooting-database-connection-problems)
 
 This section describes how to get Razor set up and running. Once you've completed these steps, head over to [[Getting Started]] to learn how to use the Razor command line.
@@ -254,6 +255,17 @@ If your TorqueBox runs, but is not giving any useful answer on requests to the h
 
 When you want to update the server, simply run `git pull` and touch
 `$(torquebox env JBOSS_HOME)/deployments/razor-server-knob.yml.deployed`.
+
+### Upgrading
+
+During an upgrade, the application is not automatically redeployed since 
+database migrations may be necessary. Perform the `razor-admin migrate-database`
+command to ensure the database is up-to-date, then redeploy the application
+using these two commands:
+```
+    source /etc/razor/razor-torquebox.sh
+    torquebox deploy /opt/razor --env=production
+```
 
 ## Troubleshooting Database Connection Problems
 
