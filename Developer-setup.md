@@ -138,6 +138,21 @@ That sets two useful things:
   which generates additional internal data to help debugging -- and in our
   case, code coverage testing.
 
+## [Optional] Start torquebox service
+
+Edit standalone.xml to use port 8150. The standalone.xml file may be
+located at e.g. 
+`/opt/rubies/jruby-1.7.13/lib/ruby/gems/shared/gems/torquebox-server-3.1.2-java/jboss/standalone/configuration/standalone.xml`, and this line needs
+to be edited:
+
+    <socket-binding name='http' interface="public" port='8150'/>
+
+To run the service for local testing, issue:
+
+    torquebox run -b 0.0.0.0
+
+The razor-client should now be able to connect to the Razor server.
+
 ## Perform a celebratory dance!
 
 [![Perform a celebratory dance!](http://img.youtube.com/vi/otCpCn0l4Wo/0.jpg)](https://www.youtube.com/watch?v=otCpCn0l4Wo)
