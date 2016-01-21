@@ -71,3 +71,6 @@ Installing Razor Server with the rpm package provided by yum.puppetlabs.com will
 
 ## Postresql 9.1 or later required
 If you are using an older version of Postgresql, you will see an error similar to `ERROR -- razor.sequel: Java::OrgPostgresqlUtil::PSQLException: ERROR: syntax error at or near "DEFERRABLE"`. More information available at https://groups.google.com/forum/#!topic/puppet-razor/Cxcz56GXUbk
+
+## ESXi 5.5 install to SD card fails with partitioning error with update 2 and later
+If you are installing ESXi 5.5 using a kickstart script, like razor, and are installing to SD card, the install will fail with an error stating "Can't have a partition table outside the disk." The solution is to use ESXi 5.5 update 1 or earlier for the installation.
