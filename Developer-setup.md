@@ -149,6 +149,7 @@ to be edited:
 
 To run the service for local testing, issue:
 
+    torquebox deploy
     torquebox run -b 0.0.0.0
 
 The razor-client should now be able to connect to the Razor server.
