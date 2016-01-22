@@ -147,9 +147,13 @@ to be edited:
 
     <socket-binding name='http' interface="public" port='8150'/>
 
+Assure you are back in the razor-server repository root and deploy the app:
+
+    cd <your razor-server repo root>
+    torquebox deploy
+
 To run the service for local testing, issue:
 
-    torquebox deploy
     torquebox run -b 0.0.0.0
 
 The razor-client should now be able to connect to the Razor server.
