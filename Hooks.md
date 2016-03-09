@@ -340,7 +340,7 @@ store the configuration via:
 
 Since the configuration is absent from this creation call, the default value
 of 0 in `configuration.yaml` is used. Alternatively, this could be set using
-`--configuration count=0` or `--c count=0`.
+`--configuration count=0` or `-c count=0`.
 
 The hook is now ready to go. You can query the existing hooks in a system via
 `razor hooks`. To query the current value of the hook's configuration,
