@@ -1,5 +1,5 @@
 * [Creating Basic Objects](#creating-basic-objects)
-* [Investigating Nodes](#investigating-nodes)
+* [Investigating What's On Your Server](#investigating-whats-on-your-server)
 * [Browsing Other Objects](#browsing-other-objects)
 
 ***
