@@ -9,6 +9,9 @@ sample configuration file [`config.yaml.sample`](https://github.com/puppetlabs/r
 These are the most important settings:
 
 <dl>
+  <dt><code>protect_new_nodes</code></dt>
+  <dd>Whether unknown nodes that boot to Razor server are considered
+  eligible for installation (`false`) or already installed (`true`).</dd>
   <dt><code>database_url</code></dt>
   <dd>The location of the database, a URL of the form
       `jdbc:postgresql:DBNAME?user=USER&password=PASSWORD`. See the
@@ -20,3 +23,6 @@ These are the most important settings:
   directory that is writable by the Razor server, and has enough space to
   store all the ISO content that will be imported.</dd>
 </dl>
+
+The active configuration settings can be viewed via the `config` collection
+in the Razor API. This is visible in the razor-client via `razor config`.
