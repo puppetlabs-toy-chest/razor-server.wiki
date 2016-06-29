@@ -266,16 +266,16 @@ database migrations may be necessary. The steps are as follows:
 2. Perform the `razor-admin migrate-database` command to ensure the database is up-to-date. You may need to specify the environment in this command, with e.g. `-e production`.
 3. Redeploy the application using these commands:
 
-*For upgrading to a razor-server with version <= 1.3.0:*
-```
-    source /etc/razor/razor-torquebox.sh
-    torquebox deploy /opt/razor --env=production
-```
-
 *For upgrading to a razor-server with version > 1.3.0:*
 ```
     source /etc/puppetlabs/razor-server/razor-torquebox.sh
     torquebox deploy /opt/puppetlabs/server/apps/razor-server/share/razor-server --env=production
+```
+
+*For upgrading to a razor-server with version <= 1.3.0:*
+```
+    source /etc/razor/razor-torquebox.sh
+    torquebox deploy /opt/razor --env=production
 ```
 4. Start the razor-server service.
 
