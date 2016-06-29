@@ -73,7 +73,7 @@ repositories we provide. For example, for CentOS 6, you'd do the following:
     # yum install razor-server
 
 After installing the `razor-server` package, you need to edit
-`/etc/razor/config.yaml` and at least change the `database_url`
+`/etc/puppetlabs/razor-server/config.yaml` and at least change the `database_url`
 setting. Once that is done, you can load the Razor database schema into
 your PostgreSQL database, and finally start the service:
 
@@ -259,13 +259,27 @@ When you want to update the server, simply run `git pull` and touch
 ### Upgrading
 
 During an upgrade, the application is not automatically redeployed since 
-database migrations may be necessary. Perform the `razor-admin migrate-database`
-command to ensure the database is up-to-date, then redeploy the application
-using these two commands:
+database migrations may be necessary. The steps are as follows:
+
+1. Stop the razor-server service.
+1. Install the new packages.
+2. Perform the `razor-admin migrate-database` command to ensure the database is up-to-date. You may need to specify the environment in this command, with e.g. `-e production`.
+3. Redeploy the application using these commands:
+
+*For upgrading to a razor-server with version <= 1.3.0:*
 ```
     source /etc/razor/razor-torquebox.sh
     torquebox deploy /opt/razor --env=production
 ```
+
+*For upgrading to a razor-server with version > 1.3.0:*
+```
+    source /etc/puppetlabs/razor-server/razor-torquebox.sh
+    torquebox deploy /opt/puppetlabs/server/apps/razor-server/share/razor-server --env=production
+```
+4. Start the razor-server service.
+
+Any problems during startup should be logged at `/var/log/puppetlabs/razor-server/server.log` (> 1.3.0) or `/var/log/razor-server/server.log` (<= 1.3.0).
 
 ## Troubleshooting Database Connection Problems
 
