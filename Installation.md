@@ -80,6 +80,12 @@ your PostgreSQL database, and finally start the service:
     # razor-admin -e production migrate-database
     # service razor-server start
 
+`razor-admin` may not be on the path immediately following installation
+of the service. To work around this, you can:
+- Run `source /etc/profile.d/razorserver.sh` first
+- Log out and back in first, or
+- Fully qualify the executable: `/opt/puppetlabs/bin/razor-admin`
+
 ### Verify Your Installation
 
 After you've followed one of the above installation methods, you should be
@@ -263,7 +269,7 @@ database migrations may be necessary. The steps are as follows:
 
 1. Stop the razor-server service.
 1. Install the new packages.
-2. Perform the `razor-admin migrate-database` command to ensure the database is up-to-date. You may need to specify the environment in this command, with e.g. `-e production`.
+2. Perform the `razor-admin migrate-database` command to ensure the database is up-to-date. You may need to specify the environment in this command, with e.g. `-e production`. You may also need to log out of the shell and back in to ensure the executable is on the path.
 3. Redeploy the application using these commands:
 
 *For upgrading to a razor-server with version > 1.3.0:*
