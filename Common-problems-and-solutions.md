@@ -2,6 +2,10 @@
 
 This results from using an older version of Ruby to run the razor-client. It is recommended to use 1.9.3 for the client, though later versions should work too. The ticket tracking the fix for this is [here](https://tickets.puppetlabs.com/browse/RAZOR-572).
 
+## 404 error occurs when trying to reach Razor Server API
+
+This can be caused by the server not starting up properly. Look at the server logs (/var/log/puppetlabs/razor-server/server.log) to see if any errors are mentioned there.
+
 ## "Cannot convert argument "0", with value: "ProgramFilesX86", for "GetFolderPath"
 
 This occurs when trying to build the Windows 2008R2 winpe image with an older version of Powershell. To fix this issue, install the Windows Management Framework version 4.0.
