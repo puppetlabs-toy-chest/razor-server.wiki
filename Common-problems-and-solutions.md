@@ -14,6 +14,12 @@ This occurs when trying to build the Windows 2008R2 winpe image with an older ve
 
 On VMWare, the "starting wpeinit to detect and boot network hardware" message may appear in a frozen state for long periods of time. This can be resolved by going to "Add => New", then 'More options', 'Create a custom virtual machine', then select the image type under Microsoft Windows and continue through the rest of the steps. After that, reboot the machine.
 
+## Windows installation shows install screen rather than proceeding automatically
+
+In Windows, if the unattended.xml file does not include all properties that are required by the installer, the installer switches to a manual installation. This probably means a required property was omitted, or an invalid value was supplied. In order to determine the problem with the unattended.xml, look at the [setupact.log file](https://technet.microsoft.com/en-us/library/ee851579(v=ws.10).aspx).
+
+One possibility is a language mismatch. If the ISO file is not the `en-US` version, Razor's stock Windows tasks will fail since the `en-US` UILanguage property is invalid. This should be overridden to match the ISO's actual language.
+
 ## "Could not boot image: Result too large"
 
 This occurs for a number of reasons related to booting. Most often, either the URL for razor-server is incorrect or the server returned an invalid response. Check the URL displayed in the console just prior to this error message to see what is being returned by visiting it in a browser.
