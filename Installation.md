@@ -77,7 +77,7 @@ After installing the `razor-server` package, you need to edit
 setting. Once that is done, you can load the Razor database schema into
 your PostgreSQL database, and finally start the service:
 
-    # razor-admin -e production migrate-database
+    # sudo -u razor razor-admin -e production migrate-database
     # service razor-server start
 
 `razor-admin` may not be on the path immediately following installation
