@@ -39,7 +39,7 @@ class { 'postgresql::server': }
 
 postgresql::server::db { 'razor':
   user     => 'razor',
-  password => postgresql_password('razor', 'mypass'),
+  password => postgresql_password('razor', 'secret'),
 }
 ```
 
@@ -69,7 +69,7 @@ systems. The
 on using Puppet Labs' package repositories explain how to use the various
 repositories we provide. For example, for CentOS 6, you'd do the following:
 
-    # yum install http://yum.puppetlabs.com/puppetlabs-release-el-6.noarch.rpm
+    # yum install http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
     # yum install razor-server
 
 After installing the `razor-server` package, you need to edit
