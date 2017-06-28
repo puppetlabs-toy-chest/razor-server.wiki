@@ -195,6 +195,19 @@ Following changes to work with razor:
 Set Option 066 to your tftp-servers hostname, e.g. razor
 Set Option 066 for iPXE to bootstrap.ipxe (full url not possible).
 
+### Using Infoblox for DHCP
+
+The DHCP configuration for Infoblox is as follows:
+
+    if (user-class="iPXE") then{
+        next-server 10.1.1.1
+        bootfile bootstrap.ipxe
+    }
+    if (user-class exists AND user-class!="iPXE") then{
+        next-server 10.1.1.1
+        bootfile undionly.kpxe
+    }
+
 ### Using libvirt Machines
 
 To simply try out Razor, virtual machines are perfect. If you're using
