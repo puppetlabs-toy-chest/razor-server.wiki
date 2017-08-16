@@ -64,13 +64,16 @@ configuration settings in `config.yaml`:
 ### Installing packages
 
 We make releases of Razor available in packages for a variety of operating
-systems. The
-[instructions](https://docs.puppetlabs.com/guides/puppetlabs_package_repositories.html)
-on using Puppet Labs' package repositories explain how to use the various
-repositories we provide. For example, for CentOS 6, you'd do the following:
+systems. The packages should be "PC1" packages for either [Apt](http://apt.puppetlabs.com/) or
+[Yum](https://yum.puppetlabs.com/). For example, for CentOS 7, you'd do the following:
 
-    # yum install http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
+    # yum install http://yum.puppetlabs.com/puppetlabs-release-pc1-el-7.noarch.rpm
     # yum install razor-server
+
+On Ubuntu Xenial, this would be:
+
+    # wget https://apt.puppetlabs.com/puppetlabs-release-pc1-xenial.deb
+    # dpkg -i puppetlabs-release-pc1-xenial.deb}}
 
 After installing the `razor-server` package, you need to edit
 `/etc/puppetlabs/razor-server/config.yaml` and at least change the `database_url`
@@ -96,7 +99,7 @@ will give you a JSON document that talks about `collections` and
 ### Install the Microkernel
 
 You also need to set up a microkernel. You can download a
-[prebuilt microkernel](https://s3-us-west-2.amazonaws.com/razor-releases/microkernel-007.tar)
+[prebuilt microkernel](http://pup.pt/razor-microkernel-latest)
 that has been built using the code in the
 [razor-el-mk](https://github.com/puppetlabs/razor-el-mk) and is based on
 [CentOS 7](https://www.centos.org). The microkernel needs to be
