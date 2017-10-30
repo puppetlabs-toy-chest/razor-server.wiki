@@ -73,7 +73,7 @@ systems. The packages should be "PC1" packages for either [Apt](http://apt.puppe
 On Ubuntu Xenial, this would be:
 
     # wget https://apt.puppetlabs.com/puppetlabs-release-pc1-xenial.deb
-    # dpkg -i puppetlabs-release-pc1-xenial.deb}}
+    # dpkg -i puppetlabs-release-pc1-xenial.deb
 
 After installing the `razor-server` package, you need to edit
 `/etc/puppetlabs/razor-server/config.yaml` and at least change the `database_url`
