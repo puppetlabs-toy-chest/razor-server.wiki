@@ -121,13 +121,13 @@ bundled dependencies, and got your PSQL configuration right.
 
 Finally, run the tests:
 
-    rspec spec
+    bundle exec rspec spec
 
 That should all run through correctly.
 
 A potentially more useful invocation is:
 
-    TORQUEBOX_FALLBACK_LOGFILE=/dev/null JRUBY_OPTS='--debug' rspec -d spec
+    TORQUEBOX_FALLBACK_LOGFILE=/dev/null JRUBY_OPTS='--debug' bundle exec rspec -d spec
 
 That sets two useful things:
 
