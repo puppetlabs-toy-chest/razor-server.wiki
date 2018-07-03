@@ -49,7 +49,9 @@ This may be fixed by installing the VirtualBox Extension Pack for 4.3.26 from [t
 
 ## VirtualBox ipxe requires manual restarts during OS installation 
 
-VirtualBox ipxe, even with the extension, seems to need manual intervention - warm reboots don't respond properly to the DHCP info so you have to power off/on during the installation.  The reported error code for this issue is 0x040ee119.  To get around this, boot from a ipxe floppy device and this will go through the installation without intervention at the various reboots (Caveat - Centos6.6 minimal install worked so far with razor's Centos task).
+If you are not installing Windows, ensure the "Enable APIC" setting is not checked (requiring a maximum of 1 processor) for nodes being installed. This will bypass requiring manual restarts between warm boots. If you are installing Windows, however, you'll need the "Enable APIC" setting checked for nodes to prevent an error with a "Status" of 0xc0000225. With "Enable APIC" checked, due to a bug in VirtualBox, you'll need to manually hard-reboot (power-cycle) the machine when Razor tells it to warm-reboot. This is because warm reboots don't respond properly to the DHCP info, specifically the Request stage of DORA (Discover/Offer/Request/Acknowledge) times out. The reported error code for this issue is 0x040ee119.
+
+One method to get around this DHCP timeout is to boot from an ipxe floppy device, which will go through the installation without intervention at the various reboots.
 
 Build the ipxe.dsk floppy image:
 
@@ -57,7 +59,7 @@ Build the ipxe.dsk floppy image:
       cd ipxe/src
       make bin/ipxe.dsk
 
-On your virtualbox add the floppy by going to settings->storage->right click in the storage tree box->add floppy controller->add disk->choose disk->your ipxe.dsk. (You need a separate copy of the ipxe.dsk file for each machine if booting more than 1 at once).
+On your VirtualBox, add the floppy by going to settings->storage->right click in the storage tree box->add floppy controller->add disk->choose disk->your ipxe.dsk. (You need a separate copy of the ipxe.dsk file for each machine if booting more than 1 at once).
 
 ## spec tests fail on various text related things
 
