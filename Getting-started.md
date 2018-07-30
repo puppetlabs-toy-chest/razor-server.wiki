@@ -1,5 +1,5 @@
 * [Creating Basic Objects](#creating-basic-objects)
-* [Investigating What's On Your Server](#investigating-whats-on-your-server)
+* [Investigating What's On Your Server](#investigating-what's-on-your-server)
 * [Browsing Other Objects](#browsing-other-objects)
 
 ***
@@ -105,6 +105,7 @@ With this example policy, the first 20 nodes that have no more than two processo
 will get the `centos-for-small` policy applied to them.
 
 <a id="nodes"/>
+
 ## Investigating What's on Your Server
 
 Running `razor nodes` will produce a list of all the nodes that the Razor
@@ -155,6 +156,7 @@ It is possible to navigate further into related objects, for example,
 
 
 <a id="browsing"/>
+
 ## Browsing Other Objects
 
 For any of the collections that Razor supports, you can use `razor
