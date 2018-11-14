@@ -251,7 +251,7 @@ tools:
   library via [FFI](https://github.com/ffi/ffi), make sure you have the
   development version installed; on Red Hat distributions
   (i.e., RHEL/Fedora), you need to install the `libarchive-devel` package.
-* [jRuby 1.7.13](http://jruby.org/): we recommend using
+* [jRuby 9.1.5.0](http://jruby.org/): we recommend using
   [rbenv](https://github.com/sstephenson/rbenv) to install and manage different Ruby versions on your machine.
 * [Bundler](http://bundler.io/): run `gem install bundler`.
 * [Git](http://git-scm.com/): we are going to run the server from
