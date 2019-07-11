@@ -44,3 +44,13 @@ Operator                       |Returns                                         
   `arg1` is not found. If the fact/metadata entry `arg1` is not found and
   no second argument is given, a `RuleEvaluationError` is raised.
 
+**Note** about Razor 1.9.6 and above: The `fact` and `metadata` operators
+  also support scoping into hash and array data structures using a
+  dot-syntax.
+  `["fact", "processors.count"]` will return the value for the key
+  `count` inside the `processors` hash. For arrays, an index can be used:
+  `["fact", "processors.models.0"]` will return the first entry inside
+  the `models` array inside the `processors` hash.
+  `["fact", "processors.models.length"]` will return the length of the
+  `models` array.
+
