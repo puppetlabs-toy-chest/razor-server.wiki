@@ -70,6 +70,9 @@ during testing.
 
 ## Create the dev/test database.
 
+**Note:** The database can be run via docker. Run `bundle exec rake docker:db` to**
+**bring up the service.
+
 Install PostgreSQL 9.2 or later.
 
 Create a database for Razor testing.  The most common approach is to create a
@@ -140,23 +143,28 @@ That sets two useful things:
 
 ## [Optional] Start torquebox service
 
-Edit standalone.xml to use port 8150. The standalone.xml file may be
-located at e.g. 
-`/opt/rubies/jruby-1.7.13/lib/ruby/gems/shared/gems/torquebox-server-3.1.2-java/jboss/standalone/configuration/standalone.xml`, and this line needs
-to be edited:
-
-    <socket-binding name='http' interface="public" port='8150'/>
-
 Assure you are back in the razor-server repository root and deploy the app:
 
     cd <your razor-server repo root>
     torquebox deploy
 
-To run the service for local testing, issue:
+To run the service for local testing on port 8150, issue:
 
-    torquebox run -b 0.0.0.0
+    torquebox run -b 0.0.0.0 --port 8150
 
 The razor-client should now be able to connect to the Razor server.
+
+## Docker support
+
+If you'd like to run Razor inside a docker container, which is
+potentially useful for development, run:
+
+    bundle exec rake docker:start
+
+This starts up a Torquebox instance and supporting database.
+Once this is running, the Razor client should connect to the API
+by default. Run `bundle exec rake -T` for more info on which
+docker commands are available.
 
 ## Perform a celebratory dance!
 
