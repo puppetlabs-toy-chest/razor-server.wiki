@@ -2,7 +2,11 @@ Tasks control the actions that Razor performs on a node, most commonly the
 installation of an operating system. A task consists of a metadata file,
 and a number of ERB templates. Currently, the metadata file is a YAML file
 with the name `metadata.yaml` in a `${name}.task` folder in the `tasks`
-folder. Here is a sample of that file's syntax, located at e.g. 
+folder.  The task name supports a forward-slash `/`, which allows tasks to
+be physically organized in subfolders (eg. A task name of `Windows/10` would
+be stored in `tasks/Windows/10.task`)
+
+Here is a sample of that file's syntax, located at e.g. 
 `tasks/some_task.task/metadata.yaml`:
 
     os_version: 42
